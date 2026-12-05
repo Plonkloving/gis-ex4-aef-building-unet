@@ -1,0 +1,147 @@
+# 实验四：AEF + U-Net 建筑提取与零样本迁移
+
+《地理信息科学理论、方法与应用》实验四。以 **AlphaEarth Foundations (AEF) 年度 64 维卫星嵌入**为输入，训练 U-Net 在昆明市五华区提取建筑物；以徐州市云龙区作为零样本迁移目标域。
+
+数据来源：[Taylor Geospatial Institute / Source Cooperative AEF v1 Annual](https://source.coop/tge-labs/aef)，2024 年度，10 m 分辨率。
+
+## 结果摘要
+
+| 指标 | v12（标签错位） | **v12_aligned（标签对齐）** |
+|---|---|---|
+| 验证 IoU | 0.198 | **0.306** |
+| 验证 F1 | 0.331 | **0.468** |
+| 验证 Precision | 0.212 | **0.435** |
+| 验证 Recall | 0.752 | 0.507 |
+| 训练 IoU | 0.478 | 0.434 |
+
+*验证集 3 个空间块（4 / 30 / 34），147 个 patch。*
+
+**核心结论**：AEF 10 m 嵌入能可靠识别**成片建成区**（密集厂区单窗 IoU 达 0.54），但难以稳定提取**零散单体建筑**。这与 AEF 作为区域级地表表征的设计定位一致——它是语义嵌入而非高分辨率影像。
+
+## 方法要点
+
+| 环节 | 做法 | 理由 |
+|---|---|---|
+| 特征 | AEF 64 维（A00–A63），10 m | 用嵌入替代多光谱，检验基础模型表征能力 |
+| 解码 | 先掩膜 `-128`，再 `sign(q)×(q/127.5)²` | 顺序反了会把无值解成 +1.008 的正常数值 |
+| 标签 | labelme + SAM2 交互式标注，48 个 320 m 窗 | SAM 单栋点选约 2–3 秒，比手绘快 3–4 倍 |
+| 栅格化 | 多边形投影到 AEF 10 m 网格，覆盖 ≥30% 记 1 | 0.5 m 影像上描绘的边界略小于真实屋顶，用 50% 会低估小建筑 |
+| 滑窗 | 每窗 stride 4 滑出 49 个 32×32 patch，共 1470 个 | 标签区位置随裁剪平移，切断「中心方形 = 建筑」的位置捷径 |
+| 模型 | U-Net 3 层下采样（32×32→4×4），4.3 M 参数 | 32×32 输入用 4 层会退到 2×2，特征表达不足 |
+| 损失 | 0.8 × Dice + 0.2 × BCE，逐图计算 Dice | 建筑仅占 8.67%，逐图 Dice 避免被 92% 背景稀释 |
+| 划分 | 按空间块分层抽样，零建筑块不进验证集 | 否则验证集建筑占比仅 1%，全预测 0 即 99% 准确率 |
+| 归一化 | 逐通道 z-score，**统计量只用五华训练 patch** | 合并两区会泄漏目标域信息，零样本结论失效 |
+
+## 目录结构
+
+```
+├── scripts/local/           数据处理流程（按编号顺序执行）
+│   ├── 01_select_tiles.py       AEF 瓦片筛选
+│   ├── 02_check_tiles.py        瓦片就位核对
+│   ├── 03_build_aef.py          VRT 裁剪、掩膜、解码
+│   ├── 04_verify_aef.py         成品验收
+│   ├── 05_build_labels.py       标签栅格化
+│   ├── 06_build_aef_dataset.py  早期数据集构建（64×64 patch）
+│   ├── 07_rebuild_dataset.py    当前数据集构建（32×32 patch，stride 4）
+│   └── ...
+├── scripts/AEF-U-NET/       U-Net 训练与推理
+│   ├── aef_dataset.py           数据集、分层划分、几何增强
+│   ├── modeling/aef_unet.py     AEF 适配的 U-Net（输入投影 + 可配深度）
+│   ├── train_aef.py             训练脚本
+│   ├── predict.py               验证集可视化 + 全区推理
+│   ├── predict_tiled.py         分块推理（支持中断续跑）
+│   ├── viz_compare.py           AEF 特征与二分类结果对比图
+│   └── outputs/v12_aligned/     最优模型与制图结果
+├── data/
+│   ├── boundary/                两区行政边界
+│   ├── aligned_existing/        每窗的 AEF 网格定义
+│   └── label/unet_labels/       48 窗的 0/1 标签栅格
+├── docs/
+│   └── labelme_SAM环境说明.md   标注环境搭建（含三个版本兼容坑）
+├── 实验四_实验方案.md
+└── 实验四_实验方案（修订稿）.md
+```
+
+## 需要自行获取的数据
+
+仓库不包含以下数据（体积或版权原因）：
+
+| 数据 | 体积 | 获取方式 |
+|---|---|---|
+| AEF 2024 瓦片 | 约 10.8 GB | 见 `data/README.md`，从 Source Cooperative 下载 |
+| AEF 空间索引 | 78 MB | `https://data.source.coop/tge-labs/aef/v1/annual/aef_index.parquet` |
+| Esri 标注影像 | 288 MB | 受服务条款约束；标注结果已入库，影像需自行按窗位置下载 |
+| 训练数据集 npz | 251 MB | 运行 `scripts/local/07_rebuild_dataset.py` 重建 |
+
+模型权重与制图结果见 [Releases](../../releases) 页面的 `AEFUNet-EX4-v12-aligned.zip`（511 MB，含 `best.pth`、概率图、条带缓存）。
+
+## 复现步骤
+
+**1. 环境**
+
+```bash
+conda create -n aef-unet python=3.11 -y
+conda activate aef-unet
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+pip install rasterio geopandas scikit-learn opencv-python tqdm pyyaml pandas pyarrow matplotlib
+```
+
+**2. 数据准备**
+
+按 `data/README.md` 下载 AEF 瓦片，然后：
+
+```bash
+python scripts/local/01_select_tiles.py
+python scripts/local/02_check_tiles.py
+python scripts/local/03_build_aef.py
+python scripts/local/04_verify_aef.py
+python scripts/local/07_rebuild_dataset.py --domain wuhua --stride 4 --patch-size 32
+```
+
+**3. 训练**
+
+```bash
+cd scripts/AEF-U-NET
+python train_aef.py --epochs 120 --depth 3 --base-channels 64 \
+    --block-dropout 0.25 --input-dropout 0.15 --patience 30 --tag my_run
+```
+
+**4. 推理与制图**
+
+```bash
+python predict.py --run my_run --mode viz
+python predict_tiled.py --run my_run --domain wuhua --patch 32 --stride 32
+```
+
+## 数据集与标注
+
+- **标注影像**：Esri World Imagery 当前底图，z18（约 0.49 m/像元），每窗 320 m 见方
+- **标注工具**：labelme 5.11.4 + SAM2（osam 0.9.0），环境搭建见 `docs/labelme_SAM环境说明.md`
+- **标注规则**：永久性有顶房屋计入；在建工地、温室大棚、围墙、雨棚、桥面、烟囱不计入
+- **标注量**：五华区 48 个窗，其中 30 个含建筑，共 382 个建筑多边形
+
+**时相说明**：Esri 当前底图拍摄于 2022-12 至 2025-06，AEF 为 2024 年度合成，存在 1–2 年时差。无法确认 2024 年存在的地物标为忽略。
+
+## 已知限制
+
+1. **验证集仅 3 个空间块**，指标方差较大（换一个块 IoU 可能差 0.05）。
+2. **训练样本偏少**：30 个窗、约 500 栋建筑。17 M 参数的模型需强正则（dropout 0.25、weight decay 1e-3）。
+3. **10 m 分辨率约束**：一栋 60 m² 住宅仅占 0.6 个像元，相邻建筑在栅格上必然粘连。
+4. **中后期过拟合**：v12_aligned 第 22 轮最优（val IoU 0.306），第 42 轮跌至 0.129。最优权重按验证 IoU 保存。
+
+## 引用
+
+```bibtex
+@misc{aef2024,
+  title  = {AlphaEarth Foundations Satellite Embedding V1 Annual},
+  author = {Taylor Geospatial Institute},
+  year   = {2024},
+  note   = {Source Cooperative, \url{https://source.coop/tge-labs/aef}}
+}
+```
+
+AEF 数据来自 Google AlphaEarth Foundations，经 Taylor Geospatial Institute 镜像托管。
+
+## 许可
+
+代码采用 MIT 许可。数据受各自来源条款约束，详见 `data/README.md`。

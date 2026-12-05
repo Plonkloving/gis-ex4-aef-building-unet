@@ -1,0 +1,101 @@
+{
+  "dataset": "data\\dataset\\aef_v12_aligned\\wuhua_patches.npz",
+  "device": "cpu",
+  "threshold": 0.5,
+  "loss": "0.8 * dice_loss + 0.2 * bce on unique labeled pixels",
+  "val_blocks": [
+    4,
+    30,
+    34
+  ],
+  "runs": {
+    "v12": {
+      "epoch": 1,
+      "norm_stats": "E:\\GIS\u7406\u8bba\u65b9\u6cd5\u4f5c\u4e1a\\EX4\\data\\dataset\\aef\\norm_stats.json",
+      "model_kwargs": {
+        "in_channels": 64,
+        "n_classes": 2,
+        "proj_channels": 32,
+        "base_channels": 64,
+        "input_dropout": 0.15,
+        "block_dropout": 0.25,
+        "depth": 3
+      },
+      "n_params": 4301122,
+      "train": {
+        "n_pixels": 27639,
+        "tp": 1597,
+        "fp": 4397,
+        "fn": 542,
+        "tn": 21103,
+        "iou": 0.2443390452876377,
+        "precision": 0.2664330997664331,
+        "recall": 0.7466105656848995,
+        "f1": 0.3927210131562769,
+        "oa": 0.8213032309417851,
+        "loss": 0.7505686448043566,
+        "dice_loss": 0.8166030391870515,
+        "bce": 0.48643106727357666
+      },
+      "val": {
+        "n_pixels": 3103,
+        "tp": 267,
+        "fp": 991,
+        "fn": 88,
+        "tn": 1757,
+        "iou": 0.19836552748885586,
+        "precision": 0.212241653418124,
+        "recall": 0.752112676056338,
+        "f1": 0.3310601363918165,
+        "oa": 0.6522719948436997,
+        "loss": 0.7292367221781957,
+        "dice_loss": 0.771784950977501,
+        "bce": 0.5590438069809741
+      }
+    },
+    "v12_aligned": {
+      "epoch": 22,
+      "norm_stats": "E:\\GIS\u7406\u8bba\u65b9\u6cd5\u4f5c\u4e1a\\EX4\\scripts\\AEF-U-NET\\outputs\\v12_aligned\\norm_stats.json",
+      "model_kwargs": {
+        "in_channels": 64,
+        "n_classes": 2,
+        "proj_channels": 32,
+        "base_channels": 64,
+        "input_dropout": 0.15,
+        "block_dropout": 0.25,
+        "depth": 3
+      },
+      "n_params": 4301122,
+      "train": {
+        "n_pixels": 27639,
+        "tp": 1745,
+        "fp": 1510,
+        "fn": 394,
+        "tn": 23990,
+        "iou": 0.4782132090983831,
+        "precision": 0.5360983102918587,
+        "recall": 0.8158017765310893,
+        "f1": 0.6470152020763812,
+        "oa": 0.9311118347262926,
+        "loss": 0.3445338850165612,
+        "dice_loss": 0.39051932138665313,
+        "bce": 0.1605921395361934
+      },
+      "val": {
+        "n_pixels": 3103,
+        "tp": 180,
+        "fp": 234,
+        "fn": 175,
+        "tn": 2514,
+        "iou": 0.30560271646859083,
+        "precision": 0.43478260869565216,
+        "recall": 0.5070422535211268,
+        "f1": 0.4681404421326398,
+        "oa": 0.8681920721882049,
+        "loss": 0.5481048510771364,
+        "dice_loss": 0.5847122420940443,
+        "bce": 0.4016752870095049
+      }
+    }
+  }
+}

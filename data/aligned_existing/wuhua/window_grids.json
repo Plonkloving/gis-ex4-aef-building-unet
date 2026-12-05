@@ -1,0 +1,2978 @@
+[
+  {
+    "id": "wuhua_w01",
+    "file": "wuhua_w01.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      265020.0,
+      0.0,
+      -10.0,
+      2798160.0
+    ],
+    "grid_col_range": [
+      1078,
+      1109
+    ],
+    "grid_row_range": [
+      6904,
+      6934
+    ],
+    "grid_shape": [
+      32,
+      31
+    ],
+    "grid_bbox_utm": [
+      265020.0,
+      2797850.0,
+      265340.0,
+      2798160.0
+    ],
+    "window_bbox_utm": [
+      265015.33,
+      2797848.71,
+      265341.3,
+      2798161.28
+    ],
+    "margin_m": {
+      "left": 4.67,
+      "right": 1.3,
+      "top": 1.28,
+      "bottom": 1.29
+    },
+    "grid_in_image_px": [
+      8.5,
+      2.43,
+      590.63,
+      589.55
+    ],
+    "image_size_px": [
+      593,
+      592
+    ],
+    "gsd_m": 0.54,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w02",
+    "file": "wuhua_w02.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      266980.0,
+      0.0,
+      -10.0,
+      2785880.0
+    ],
+    "grid_col_range": [
+      1274,
+      1305
+    ],
+    "grid_row_range": [
+      8132,
+      8162
+    ],
+    "grid_shape": [
+      32,
+      31
+    ],
+    "grid_bbox_utm": [
+      266980.0,
+      2785570.0,
+      267300.0,
+      2785880.0
+    ],
+    "window_bbox_utm": [
+      266976.43,
+      2785566.52,
+      267302.09,
+      2785879.46
+    ],
+    "margin_m": {
+      "left": 3.57,
+      "right": 2.09,
+      "top": -0.54,
+      "bottom": 3.48
+    },
+    "grid_in_image_px": [
+      6.48,
+      -1.02,
+      588.21,
+      585.42
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5405,
+    "zoom": 18,
+    "capture": {
+      "date": "20250410",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w03",
+    "file": "wuhua_w03.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      266430.0,
+      0.0,
+      -10.0,
+      2795980.0
+    ],
+    "grid_col_range": [
+      1219,
+      1250
+    ],
+    "grid_row_range": [
+      7122,
+      7153
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      266430.0,
+      2795660.0,
+      266750.0,
+      2795980.0
+    ],
+    "window_bbox_utm": [
+      266425.66,
+      2795663.55,
+      266751.65,
+      2795976.21
+    ],
+    "margin_m": {
+      "left": 4.34,
+      "right": 1.65,
+      "top": -3.79,
+      "bottom": -3.55
+    },
+    "grid_in_image_px": [
+      7.9,
+      -7.17,
+      590.0,
+      598.72
+    ],
+    "image_size_px": [
+      593,
+      592
+    ],
+    "gsd_m": 0.5401,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w04",
+    "file": "wuhua_w04.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      269720.0,
+      0.0,
+      -10.0,
+      2798080.0
+    ],
+    "grid_col_range": [
+      1548,
+      1580
+    ],
+    "grid_row_range": [
+      6912,
+      6942
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      269720.0,
+      2797770.0,
+      270050.0,
+      2798080.0
+    ],
+    "window_bbox_utm": [
+      269720.92,
+      2797767.64,
+      270046.24,
+      2798080.33
+    ],
+    "margin_m": {
+      "left": -0.92,
+      "right": -3.76,
+      "top": 0.33,
+      "bottom": 2.36
+    },
+    "grid_in_image_px": [
+      -1.68,
+      0.63,
+      598.85,
+      587.54
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.54,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w05",
+    "file": "wuhua_w05.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      266410.0,
+      0.0,
+      -10.0,
+      2794900.0
+    ],
+    "grid_col_range": [
+      1217,
+      1248
+    ],
+    "grid_row_range": [
+      7230,
+      7261
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      266410.0,
+      2794580.0,
+      266730.0,
+      2794900.0
+    ],
+    "window_bbox_utm": [
+      266406.99,
+      2794583.13,
+      266733.01,
+      2794896.36
+    ],
+    "margin_m": {
+      "left": 3.01,
+      "right": 3.01,
+      "top": -3.64,
+      "bottom": -3.13
+    },
+    "grid_in_image_px": [
+      5.47,
+      -6.9,
+      587.52,
+      598.93
+    ],
+    "image_size_px": [
+      593,
+      593
+    ],
+    "gsd_m": 0.5401,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w06",
+    "file": "wuhua_w06.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      263980.0,
+      0.0,
+      -10.0,
+      2780160.0
+    ],
+    "grid_col_range": [
+      974,
+      1005
+    ],
+    "grid_row_range": [
+      8704,
+      8734
+    ],
+    "grid_shape": [
+      32,
+      31
+    ],
+    "grid_bbox_utm": [
+      263980.0,
+      2779850.0,
+      264300.0,
+      2780160.0
+    ],
+    "window_bbox_utm": [
+      263978.32,
+      2779850.14,
+      264303.62,
+      2780163.16
+    ],
+    "margin_m": {
+      "left": 1.68,
+      "right": 3.62,
+      "top": 3.16,
+      "bottom": -0.14
+    },
+    "grid_in_image_px": [
+      3.06,
+      5.98,
+      584.41,
+      592.26
+    ],
+    "image_size_px": [
+      591,
+      592
+    ],
+    "gsd_m": 0.5407,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w07",
+    "file": "wuhua_w07.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      255730.0,
+      0.0,
+      -10.0,
+      2785000.0
+    ],
+    "grid_col_range": [
+      149,
+      180
+    ],
+    "grid_row_range": [
+      8220,
+      8251
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      255730.0,
+      2784680.0,
+      256050.0,
+      2785000.0
+    ],
+    "window_bbox_utm": [
+      255725.62,
+      2784682.75,
+      256051.57,
+      2784995.46
+    ],
+    "margin_m": {
+      "left": 4.38,
+      "right": 1.57,
+      "top": -4.54,
+      "bottom": -2.75
+    },
+    "grid_in_image_px": [
+      7.96,
+      -8.59,
+      589.14,
+      597.2
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5405,
+    "zoom": 18,
+    "capture": {
+      "date": "20230126",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w08",
+    "file": "wuhua_w08.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      266910.0,
+      0.0,
+      -10.0,
+      2781920.0
+    ],
+    "grid_col_range": [
+      1267,
+      1298
+    ],
+    "grid_row_range": [
+      8528,
+      8559
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      266910.0,
+      2781600.0,
+      267230.0,
+      2781920.0
+    ],
+    "window_bbox_utm": [
+      266908.42,
+      2781602.74,
+      267234.15,
+      2781915.23
+    ],
+    "margin_m": {
+      "left": 1.58,
+      "right": 4.15,
+      "top": -4.77,
+      "bottom": -2.74
+    },
+    "grid_in_image_px": [
+      2.87,
+      -9.02,
+      584.45,
+      596.18
+    ],
+    "image_size_px": [
+      592,
+      591
+    ],
+    "gsd_m": 0.5406,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w09",
+    "file": "wuhua_w09.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      259260.0,
+      0.0,
+      -10.0,
+      2800420.0
+    ],
+    "grid_col_range": [
+      502,
+      534
+    ],
+    "grid_row_range": [
+      6678,
+      6708
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      259260.0,
+      2800110.0,
+      259590.0,
+      2800420.0
+    ],
+    "window_bbox_utm": [
+      259262.51,
+      2800110.5,
+      259588.04,
+      2800422.91
+    ],
+    "margin_m": {
+      "left": -2.51,
+      "right": -1.96,
+      "top": 2.91,
+      "bottom": -0.5
+    },
+    "grid_in_image_px": [
+      -4.56,
+      5.52,
+      595.56,
+      592.95
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5399,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w10",
+    "file": "wuhua_w10.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      266940.0,
+      0.0,
+      -10.0,
+      2783720.0
+    ],
+    "grid_col_range": [
+      1270,
+      1302
+    ],
+    "grid_row_range": [
+      8348,
+      8379
+    ],
+    "grid_shape": [
+      33,
+      32
+    ],
+    "grid_bbox_utm": [
+      266940.0,
+      2783400.0,
+      267270.0,
+      2783720.0
+    ],
+    "window_bbox_utm": [
+      266939.33,
+      2783404.55,
+      267265.03,
+      2783717.54
+    ],
+    "margin_m": {
+      "left": 0.67,
+      "right": -4.97,
+      "top": -2.46,
+      "bottom": -4.55
+    },
+    "grid_in_image_px": [
+      1.22,
+      -4.65,
+      601.04,
+      600.61
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5406,
+    "zoom": 18,
+    "capture": {
+      "date": "20250410",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w11",
+    "file": "wuhua_w11.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      259230.0,
+      0.0,
+      -10.0,
+      2778080.0
+    ],
+    "grid_col_range": [
+      499,
+      530
+    ],
+    "grid_row_range": [
+      8912,
+      8942
+    ],
+    "grid_shape": [
+      32,
+      31
+    ],
+    "grid_bbox_utm": [
+      259230.0,
+      2777770.0,
+      259550.0,
+      2778080.0
+    ],
+    "window_bbox_utm": [
+      259228.08,
+      2777769.74,
+      259554.09,
+      2778082.7
+    ],
+    "margin_m": {
+      "left": 1.92,
+      "right": 4.09,
+      "top": 2.7,
+      "bottom": 0.26
+    },
+    "grid_in_image_px": [
+      3.49,
+      5.12,
+      584.57,
+      591.51
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5408,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w12",
+    "file": "wuhua_w12.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      269740.0,
+      0.0,
+      -10.0,
+      2799160.0
+    ],
+    "grid_col_range": [
+      1550,
+      1581
+    ],
+    "grid_row_range": [
+      6804,
+      6834
+    ],
+    "grid_shape": [
+      32,
+      31
+    ],
+    "grid_bbox_utm": [
+      269740.0,
+      2798850.0,
+      270060.0,
+      2799160.0
+    ],
+    "window_bbox_utm": [
+      269739.33,
+      2798847.25,
+      270064.63,
+      2799160.45
+    ],
+    "margin_m": {
+      "left": 0.67,
+      "right": 4.63,
+      "top": 0.45,
+      "bottom": 2.75
+    },
+    "grid_in_image_px": [
+      1.21,
+      0.86,
+      583.57,
+      587.8
+    ],
+    "image_size_px": [
+      592,
+      593
+    ],
+    "gsd_m": 0.5399,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w13",
+    "file": "wuhua_w13.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      256360.0,
+      0.0,
+      -10.0,
+      2800110.0
+    ],
+    "grid_col_range": [
+      212,
+      244
+    ],
+    "grid_row_range": [
+      6709,
+      6739
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      256360.0,
+      2799800.0,
+      256690.0,
+      2800110.0
+    ],
+    "window_bbox_utm": [
+      256360.48,
+      2799802.45,
+      256686.63,
+      2800114.79
+    ],
+    "margin_m": {
+      "left": -0.48,
+      "right": -3.37,
+      "top": 4.79,
+      "bottom": -2.45
+    },
+    "grid_in_image_px": [
+      -0.87,
+      9.08,
+      599.12,
+      596.64
+    ],
+    "image_size_px": [
+      593,
+      592
+    ],
+    "gsd_m": 0.5399,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w14",
+    "file": "wuhua_w14.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      259930.0,
+      0.0,
+      -10.0,
+      2776990.0
+    ],
+    "grid_col_range": [
+      569,
+      601
+    ],
+    "grid_row_range": [
+      9021,
+      9051
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      259930.0,
+      2776680.0,
+      260260.0,
+      2776990.0
+    ],
+    "window_bbox_utm": [
+      259934.22,
+      2776675.6,
+      260259.71,
+      2776988.62
+    ],
+    "margin_m": {
+      "left": -4.22,
+      "right": -0.29,
+      "top": -1.38,
+      "bottom": 4.4
+    },
+    "grid_in_image_px": [
+      -7.67,
+      -2.61,
+      591.53,
+      583.69
+    ],
+    "image_size_px": [
+      591,
+      592
+    ],
+    "gsd_m": 0.5408,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w15",
+    "file": "wuhua_w15.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      264030.0,
+      0.0,
+      -10.0,
+      2783050.0
+    ],
+    "grid_col_range": [
+      979,
+      1010
+    ],
+    "grid_row_range": [
+      8415,
+      8446
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      264030.0,
+      2782730.0,
+      264350.0,
+      2783050.0
+    ],
+    "window_bbox_utm": [
+      264028.37,
+      2782733.67,
+      264354.16,
+      2783046.61
+    ],
+    "margin_m": {
+      "left": 1.63,
+      "right": 4.16,
+      "top": -3.39,
+      "bottom": -3.67
+    },
+    "grid_in_image_px": [
+      2.96,
+      -6.41,
+      584.44,
+      598.94
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5406,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w16",
+    "file": "wuhua_w16.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      265290.0,
+      0.0,
+      -10.0,
+      2772210.0
+    ],
+    "grid_col_range": [
+      1105,
+      1137
+    ],
+    "grid_row_range": [
+      9499,
+      9530
+    ],
+    "grid_shape": [
+      33,
+      32
+    ],
+    "grid_bbox_utm": [
+      265290.0,
+      2771890.0,
+      265620.0,
+      2772210.0
+    ],
+    "window_bbox_utm": [
+      265291.33,
+      2771892.94,
+      265617.32,
+      2772206.18
+    ],
+    "margin_m": {
+      "left": -1.33,
+      "right": -2.68,
+      "top": -3.82,
+      "bottom": -2.94
+    },
+    "grid_in_image_px": [
+      -2.41,
+      -7.21,
+      596.87,
+      597.56
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.541,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w17",
+    "file": "wuhua_w17.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      262440.0,
+      0.0,
+      -10.0,
+      2795690.0
+    ],
+    "grid_col_range": [
+      820,
+      851
+    ],
+    "grid_row_range": [
+      7151,
+      7182
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      262440.0,
+      2795370.0,
+      262760.0,
+      2795690.0
+    ],
+    "window_bbox_utm": [
+      262437.16,
+      2795372.82,
+      262763.25,
+      2795685.4
+    ],
+    "margin_m": {
+      "left": 2.84,
+      "right": 3.25,
+      "top": -4.6,
+      "bottom": -2.82
+    },
+    "grid_in_image_px": [
+      5.17,
+      -8.71,
+      587.08,
+      597.34
+    ],
+    "image_size_px": [
+      593,
+      592
+    ],
+    "gsd_m": 0.5401,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w18",
+    "file": "wuhua_w18.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      264500.0,
+      0.0,
+      -10.0,
+      2789170.0
+    ],
+    "grid_col_range": [
+      1026,
+      1057
+    ],
+    "grid_row_range": [
+      7803,
+      7834
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      264500.0,
+      2788850.0,
+      264820.0,
+      2789170.0
+    ],
+    "window_bbox_utm": [
+      264496.61,
+      2788852.4,
+      264822.25,
+      2789165.2
+    ],
+    "margin_m": {
+      "left": 3.39,
+      "right": 2.25,
+      "top": -4.8,
+      "bottom": -2.4
+    },
+    "grid_in_image_px": [
+      6.17,
+      -9.08,
+      587.91,
+      596.55
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5403,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w19",
+    "file": "wuhua_w19.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      264590.0,
+      0.0,
+      -10.0,
+      2794570.0
+    ],
+    "grid_col_range": [
+      1035,
+      1067
+    ],
+    "grid_row_range": [
+      7263,
+      7294
+    ],
+    "grid_shape": [
+      33,
+      32
+    ],
+    "grid_bbox_utm": [
+      264590.0,
+      2794250.0,
+      264920.0,
+      2794570.0
+    ],
+    "window_bbox_utm": [
+      264590.56,
+      2794254.36,
+      264916.63,
+      2794567.56
+    ],
+    "margin_m": {
+      "left": -0.56,
+      "right": -3.37,
+      "top": -2.44,
+      "bottom": -4.36
+    },
+    "grid_in_image_px": [
+      -1.01,
+      -4.63,
+      599.13,
+      601.26
+    ],
+    "image_size_px": [
+      593,
+      593
+    ],
+    "gsd_m": 0.5401,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w20",
+    "file": "wuhua_w20.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      267680.0,
+      0.0,
+      -10.0,
+      2784430.0
+    ],
+    "grid_col_range": [
+      1344,
+      1375
+    ],
+    "grid_row_range": [
+      8277,
+      8308
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      267680.0,
+      2784110.0,
+      268000.0,
+      2784430.0
+    ],
+    "window_bbox_utm": [
+      267676.52,
+      2784112.47,
+      268002.2,
+      2784425.45
+    ],
+    "margin_m": {
+      "left": 3.48,
+      "right": 2.2,
+      "top": -4.55,
+      "bottom": -2.47
+    },
+    "grid_in_image_px": [
+      6.32,
+      -8.6,
+      588.0,
+      596.66
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5405,
+    "zoom": 18,
+    "capture": {
+      "date": "20250410",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w21",
+    "file": "wuhua_w21.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      258210.0,
+      0.0,
+      -10.0,
+      2782070.0
+    ],
+    "grid_col_range": [
+      397,
+      429
+    ],
+    "grid_row_range": [
+      8513,
+      8544
+    ],
+    "grid_shape": [
+      33,
+      32
+    ],
+    "grid_bbox_utm": [
+      258210.0,
+      2781750.0,
+      258540.0,
+      2782070.0
+    ],
+    "window_bbox_utm": [
+      258210.75,
+      2781754.66,
+      258536.7,
+      2782066.96
+    ],
+    "margin_m": {
+      "left": -0.75,
+      "right": -3.3,
+      "top": -3.04,
+      "bottom": -4.66
+    },
+    "grid_in_image_px": [
+      -1.36,
+      -5.75,
+      598.0,
+      599.82
+    ],
+    "image_size_px": [
+      592,
+      591
+    ],
+    "gsd_m": 0.5406,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w22",
+    "file": "wuhua_w22.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      265400.0,
+      0.0,
+      -10.0,
+      2799240.0
+    ],
+    "grid_col_range": [
+      1116,
+      1147
+    ],
+    "grid_row_range": [
+      6796,
+      6827
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      265400.0,
+      2798920.0,
+      265720.0,
+      2799240.0
+    ],
+    "window_bbox_utm": [
+      265396.14,
+      2798922.04,
+      265721.55,
+      2799235.15
+    ],
+    "margin_m": {
+      "left": 3.86,
+      "right": 1.55,
+      "top": -4.85,
+      "bottom": -2.04
+    },
+    "grid_in_image_px": [
+      7.01,
+      -9.19,
+      589.17,
+      596.87
+    ],
+    "image_size_px": [
+      592,
+      593
+    ],
+    "gsd_m": 0.5399,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w23",
+    "file": "wuhua_w23.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      256410.0,
+      0.0,
+      -10.0,
+      2782820.0
+    ],
+    "grid_col_range": [
+      217,
+      249
+    ],
+    "grid_row_range": [
+      8438,
+      8468
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      256410.0,
+      2782510.0,
+      256740.0,
+      2782820.0
+    ],
+    "window_bbox_utm": [
+      256411.7,
+      2782507.48,
+      256737.68,
+      2782820.26
+    ],
+    "margin_m": {
+      "left": -1.7,
+      "right": -2.32,
+      "top": 0.26,
+      "bottom": 2.52
+    },
+    "grid_in_image_px": [
+      -3.08,
+      0.49,
+      596.21,
+      587.23
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5406,
+    "zoom": 18,
+    "capture": {
+      "date": "20230126",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w24",
+    "file": "wuhua_w24.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      264200.0,
+      0.0,
+      -10.0,
+      2793130.0
+    ],
+    "grid_col_range": [
+      996,
+      1028
+    ],
+    "grid_row_range": [
+      7407,
+      7437
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      264200.0,
+      2792820.0,
+      264530.0,
+      2793130.0
+    ],
+    "window_bbox_utm": [
+      264203.3,
+      2792820.46,
+      264529.41,
+      2793133.15
+    ],
+    "margin_m": {
+      "left": -3.3,
+      "right": -0.59,
+      "top": 3.15,
+      "bottom": -0.46
+    },
+    "grid_in_image_px": [
+      -6.0,
+      5.96,
+      594.08,
+      592.86
+    ],
+    "image_size_px": [
+      593,
+      592
+    ],
+    "gsd_m": 0.5402,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w25",
+    "file": "wuhua_w25.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      269820.0,
+      0.0,
+      -10.0,
+      2782590.0
+    ],
+    "grid_col_range": [
+      1558,
+      1590
+    ],
+    "grid_row_range": [
+      8461,
+      8492
+    ],
+    "grid_shape": [
+      33,
+      32
+    ],
+    "grid_bbox_utm": [
+      269820.0,
+      2782270.0,
+      270150.0,
+      2782590.0
+    ],
+    "window_bbox_utm": [
+      269819.96,
+      2782273.75,
+      270145.61,
+      2782586.83
+    ],
+    "margin_m": {
+      "left": 0.04,
+      "right": -4.39,
+      "top": -3.17,
+      "bottom": -3.75
+    },
+    "grid_in_image_px": [
+      0.08,
+      -5.99,
+      599.98,
+      599.09
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5406,
+    "zoom": 18,
+    "capture": {
+      "date": "20250410",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w26",
+    "file": "wuhua_w26.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      268900.0,
+      0.0,
+      -10.0,
+      2792330.0
+    ],
+    "grid_col_range": [
+      1466,
+      1497
+    ],
+    "grid_row_range": [
+      7487,
+      7517
+    ],
+    "grid_shape": [
+      32,
+      31
+    ],
+    "grid_bbox_utm": [
+      268900.0,
+      2792020.0,
+      269220.0,
+      2792330.0
+    ],
+    "window_bbox_utm": [
+      268898.37,
+      2792018.83,
+      269224.38,
+      2792332.18
+    ],
+    "margin_m": {
+      "left": 1.63,
+      "right": 4.38,
+      "top": 2.18,
+      "bottom": 1.17
+    },
+    "grid_in_image_px": [
+      2.97,
+      4.12,
+      585.03,
+      590.79
+    ],
+    "image_size_px": [
+      593,
+      593
+    ],
+    "gsd_m": 0.5402,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w27",
+    "file": "wuhua_w27.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      256840.0,
+      0.0,
+      -10.0,
+      2786420.0
+    ],
+    "grid_col_range": [
+      260,
+      291
+    ],
+    "grid_row_range": [
+      8078,
+      8109
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      256840.0,
+      2786100.0,
+      257160.0,
+      2786420.0
+    ],
+    "window_bbox_utm": [
+      256838.72,
+      2786104.36,
+      257164.62,
+      2786417.6
+    ],
+    "margin_m": {
+      "left": 1.28,
+      "right": 4.62,
+      "top": -2.4,
+      "bottom": -4.36
+    },
+    "grid_in_image_px": [
+      2.33,
+      -4.55,
+      583.6,
+      601.26
+    ],
+    "image_size_px": [
+      592,
+      593
+    ],
+    "gsd_m": 0.5405,
+    "zoom": 18,
+    "capture": {
+      "date": "20230126",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w28",
+    "file": "wuhua_w28.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      271780.0,
+      0.0,
+      -10.0,
+      2791560.0
+    ],
+    "grid_col_range": [
+      1754,
+      1786
+    ],
+    "grid_row_range": [
+      7564,
+      7594
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      271780.0,
+      2791250.0,
+      272110.0,
+      2791560.0
+    ],
+    "window_bbox_utm": [
+      271783.3,
+      2791249.77,
+      272108.7,
+      2791562.67
+    ],
+    "margin_m": {
+      "left": -3.3,
+      "right": -1.3,
+      "top": 2.67,
+      "bottom": 0.23
+    },
+    "grid_in_image_px": [
+      -6.0,
+      5.06,
+      594.36,
+      591.57
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5402,
+    "zoom": 18,
+    "capture": {
+      "date": "20230104",
+      "res_m": "0.5",
+      "sensor": "WV02",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w29",
+    "file": "wuhua_w29.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      261030.0,
+      0.0,
+      -10.0,
+      2798230.0
+    ],
+    "grid_col_range": [
+      679,
+      711
+    ],
+    "grid_row_range": [
+      6897,
+      6927
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      261030.0,
+      2797920.0,
+      261360.0,
+      2798230.0
+    ],
+    "window_bbox_utm": [
+      261033.76,
+      2797918.58,
+      261359.3,
+      2798231.08
+    ],
+    "margin_m": {
+      "left": -3.76,
+      "right": -0.7,
+      "top": 1.08,
+      "bottom": 1.42
+    },
+    "grid_in_image_px": [
+      -6.84,
+      2.04,
+      593.27,
+      589.31
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.54,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w30",
+    "file": "wuhua_w30.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      262540.0,
+      0.0,
+      -10.0,
+      2780910.0
+    ],
+    "grid_col_range": [
+      830,
+      862
+    ],
+    "grid_row_range": [
+      8629,
+      8659
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      262540.0,
+      2780600.0,
+      262870.0,
+      2780910.0
+    ],
+    "window_bbox_utm": [
+      262540.75,
+      2780596.45,
+      262866.62,
+      2780909.42
+    ],
+    "margin_m": {
+      "left": -0.75,
+      "right": -3.38,
+      "top": -0.58,
+      "bottom": 3.55
+    },
+    "grid_in_image_px": [
+      -1.36,
+      -1.1,
+      598.14,
+      585.29
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5407,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w31",
+    "file": "wuhua_w31.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      263060.0,
+      0.0,
+      -10.0,
+      2789910.0
+    ],
+    "grid_col_range": [
+      882,
+      914
+    ],
+    "grid_row_range": [
+      7729,
+      7759
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      263060.0,
+      2789600.0,
+      263390.0,
+      2789910.0
+    ],
+    "window_bbox_utm": [
+      263060.56,
+      2789598.26,
+      263386.22,
+      2789911.0
+    ],
+    "margin_m": {
+      "left": -0.56,
+      "right": -3.78,
+      "top": 1.0,
+      "bottom": 1.74
+    },
+    "grid_in_image_px": [
+      -1.01,
+      1.9,
+      598.87,
+      588.7
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5403,
+    "zoom": 18,
+    "capture": {
+      "date": "20230324",
+      "res_m": "0.5",
+      "sensor": "WV02",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w32",
+    "file": "wuhua_w32.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      265340.0,
+      0.0,
+      -10.0,
+      2796000.0
+    ],
+    "grid_col_range": [
+      1110,
+      1142
+    ],
+    "grid_row_range": [
+      7120,
+      7151
+    ],
+    "grid_shape": [
+      33,
+      32
+    ],
+    "grid_bbox_utm": [
+      265340.0,
+      2795680.0,
+      265670.0,
+      2796000.0
+    ],
+    "window_bbox_utm": [
+      265339.87,
+      2795682.36,
+      265665.34,
+      2795995.0
+    ],
+    "margin_m": {
+      "left": 0.13,
+      "right": -4.66,
+      "top": -5.0,
+      "bottom": -2.36
+    },
+    "grid_in_image_px": [
+      0.24,
+      -9.46,
+      600.48,
+      596.47
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5401,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w33",
+    "file": "wuhua_w33.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      264050.0,
+      0.0,
+      -10.0,
+      2805020.0
+    ],
+    "grid_col_range": [
+      981,
+      1012
+    ],
+    "grid_row_range": [
+      6218,
+      6248
+    ],
+    "grid_shape": [
+      32,
+      31
+    ],
+    "grid_bbox_utm": [
+      264050.0,
+      2804710.0,
+      264370.0,
+      2805020.0
+    ],
+    "window_bbox_utm": [
+      264048.83,
+      2804705.17,
+      264374.69,
+      2805018.09
+    ],
+    "margin_m": {
+      "left": 1.17,
+      "right": 4.69,
+      "top": -1.91,
+      "bottom": 4.83
+    },
+    "grid_in_image_px": [
+      2.13,
+      -3.62,
+      584.47,
+      583.85
+    ],
+    "image_size_px": [
+      593,
+      593
+    ],
+    "gsd_m": 0.5397,
+    "zoom": 18,
+    "capture": {
+      "date": "20240325",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w34",
+    "file": "wuhua_w34.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      258950.0,
+      0.0,
+      -10.0,
+      2782780.0
+    ],
+    "grid_col_range": [
+      471,
+      502
+    ],
+    "grid_row_range": [
+      8442,
+      8473
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      258950.0,
+      2782460.0,
+      259270.0,
+      2782780.0
+    ],
+    "window_bbox_utm": [
+      258948.53,
+      2782462.24,
+      259274.45,
+      2782775.08
+    ],
+    "margin_m": {
+      "left": 1.47,
+      "right": 4.45,
+      "top": -4.92,
+      "bottom": -2.24
+    },
+    "grid_in_image_px": [
+      2.67,
+      -9.31,
+      583.91,
+      596.24
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5406,
+    "zoom": 18,
+    "capture": {
+      "date": "20230126",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w35",
+    "file": "wuhua_w35.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      263140.0,
+      0.0,
+      -10.0,
+      2773690.0
+    ],
+    "grid_col_range": [
+      890,
+      922
+    ],
+    "grid_row_range": [
+      9351,
+      9382
+    ],
+    "grid_shape": [
+      33,
+      32
+    ],
+    "grid_bbox_utm": [
+      263140.0,
+      2773370.0,
+      263470.0,
+      2773690.0
+    ],
+    "window_bbox_utm": [
+      263140.43,
+      2773373.49,
+      263466.43,
+      2773686.11
+    ],
+    "margin_m": {
+      "left": -0.43,
+      "right": -3.57,
+      "top": -3.89,
+      "bottom": -3.49
+    },
+    "grid_in_image_px": [
+      -0.77,
+      -7.35,
+      598.48,
+      597.59
+    ],
+    "image_size_px": [
+      592,
+      591
+    ],
+    "gsd_m": 0.541,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w36",
+    "file": "wuhua_w36.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      262850.0,
+      0.0,
+      -10.0,
+      2778020.0
+    ],
+    "grid_col_range": [
+      861,
+      893
+    ],
+    "grid_row_range": [
+      8918,
+      8948
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      262850.0,
+      2777710.0,
+      263180.0,
+      2778020.0
+    ],
+    "window_bbox_utm": [
+      262853.01,
+      2777706.12,
+      263178.94,
+      2778019.16
+    ],
+    "margin_m": {
+      "left": -3.01,
+      "right": -1.06,
+      "top": -0.84,
+      "bottom": 3.88
+    },
+    "grid_in_image_px": [
+      -5.47,
+      -1.58,
+      593.93,
+      584.67
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5408,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w37",
+    "file": "wuhua_w37.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      257100.0,
+      0.0,
+      -10.0,
+      2781010.0
+    ],
+    "grid_col_range": [
+      286,
+      318
+    ],
+    "grid_row_range": [
+      8619,
+      8650
+    ],
+    "grid_shape": [
+      33,
+      32
+    ],
+    "grid_bbox_utm": [
+      257100.0,
+      2780690.0,
+      257430.0,
+      2781010.0
+    ],
+    "window_bbox_utm": [
+      257104.47,
+      2780692.47,
+      257430.48,
+      2781005.31
+    ],
+    "margin_m": {
+      "left": -4.47,
+      "right": 0.48,
+      "top": -4.69,
+      "bottom": -2.47
+    },
+    "grid_in_image_px": [
+      -8.12,
+      -8.88,
+      591.13,
+      596.66
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5407,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w38",
+    "file": "wuhua_w38.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      271850.0,
+      0.0,
+      -10.0,
+      2795520.0
+    ],
+    "grid_col_range": [
+      1761,
+      1793
+    ],
+    "grid_row_range": [
+      7168,
+      7198
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      271850.0,
+      2795210.0,
+      272180.0,
+      2795520.0
+    ],
+    "window_bbox_utm": [
+      271850.1,
+      2795210.67,
+      272175.42,
+      2795523.47
+    ],
+    "margin_m": {
+      "left": -0.1,
+      "right": -4.58,
+      "top": 3.47,
+      "bottom": -0.67
+    },
+    "grid_in_image_px": [
+      -0.19,
+      6.57,
+      600.33,
+      593.27
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5401,
+    "zoom": 18,
+    "capture": {
+      "date": "20240325",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w39",
+    "file": "wuhua_w39.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      259960.0,
+      0.0,
+      -10.0,
+      2798970.0
+    ],
+    "grid_col_range": [
+      572,
+      604
+    ],
+    "grid_row_range": [
+      6823,
+      6853
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      259960.0,
+      2798660.0,
+      260290.0,
+      2798970.0
+    ],
+    "window_bbox_utm": [
+      259960.37,
+      2798657.45,
+      260286.46,
+      2798970.43
+    ],
+    "margin_m": {
+      "left": -0.37,
+      "right": -3.54,
+      "top": 0.43,
+      "bottom": 2.55
+    },
+    "grid_in_image_px": [
+      -0.66,
+      0.81,
+      599.43,
+      588.16
+    ],
+    "image_size_px": [
+      593,
+      593
+    ],
+    "gsd_m": 0.5399,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w40",
+    "file": "wuhua_w40.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      270590.0,
+      0.0,
+      -10.0,
+      2785460.0
+    ],
+    "grid_col_range": [
+      1635,
+      1667
+    ],
+    "grid_row_range": [
+      8174,
+      8205
+    ],
+    "grid_shape": [
+      33,
+      32
+    ],
+    "grid_bbox_utm": [
+      270590.0,
+      2785140.0,
+      270920.0,
+      2785460.0
+    ],
+    "window_bbox_utm": [
+      270593.04,
+      2785144.42,
+      270919.15,
+      2785457.43
+    ],
+    "margin_m": {
+      "left": -3.04,
+      "right": -0.85,
+      "top": -2.57,
+      "bottom": -4.42
+    },
+    "grid_in_image_px": [
+      -5.52,
+      -4.86,
+      594.55,
+      600.35
+    ],
+    "image_size_px": [
+      593,
+      592
+    ],
+    "gsd_m": 0.5405,
+    "zoom": 18,
+    "capture": {
+      "date": "20250604",
+      "res_m": "0.34",
+      "sensor": "LG04",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w41",
+    "file": "wuhua_w41.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      268640.0,
+      0.0,
+      -10.0,
+      2798460.0
+    ],
+    "grid_col_range": [
+      1440,
+      1472
+    ],
+    "grid_row_range": [
+      6874,
+      6904
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      268640.0,
+      2798150.0,
+      268970.0,
+      2798460.0
+    ],
+    "window_bbox_utm": [
+      268640.94,
+      2798145.73,
+      268966.82,
+      2798458.92
+    ],
+    "margin_m": {
+      "left": -0.94,
+      "right": -3.18,
+      "top": -1.08,
+      "bottom": 4.27
+    },
+    "grid_in_image_px": [
+      -1.7,
+      -2.05,
+      598.78,
+      584.92
+    ],
+    "image_size_px": [
+      593,
+      593
+    ],
+    "gsd_m": 0.54,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w42",
+    "file": "wuhua_w42.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      259030.0,
+      0.0,
+      -10.0,
+      2787460.0
+    ],
+    "grid_col_range": [
+      479,
+      511
+    ],
+    "grid_row_range": [
+      7974,
+      8004
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      259030.0,
+      2787150.0,
+      259360.0,
+      2787460.0
+    ],
+    "window_bbox_utm": [
+      259031.69,
+      2787146.72,
+      259357.51,
+      2787459.45
+    ],
+    "margin_m": {
+      "left": -1.69,
+      "right": -2.49,
+      "top": -0.55,
+      "bottom": 3.28
+    },
+    "grid_in_image_px": [
+      -3.07,
+      -1.05,
+      596.53,
+      585.8
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5404,
+    "zoom": 18,
+    "capture": {
+      "date": "20230126",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w43",
+    "file": "wuhua_w43.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      269600.0,
+      0.0,
+      -10.0,
+      2791240.0
+    ],
+    "grid_col_range": [
+      1536,
+      1568
+    ],
+    "grid_row_range": [
+      7596,
+      7626
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      269600.0,
+      2790930.0,
+      269930.0,
+      2791240.0
+    ],
+    "window_bbox_utm": [
+      269604.39,
+      2790926.33,
+      269929.86,
+      2791239.19
+    ],
+    "margin_m": {
+      "left": -4.39,
+      "right": -0.14,
+      "top": -0.81,
+      "bottom": 3.67
+    },
+    "grid_in_image_px": [
+      -7.99,
+      -1.53,
+      592.26,
+      585.06
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5402,
+    "zoom": 18,
+    "capture": {
+      "date": "20250604",
+      "res_m": "0.34",
+      "sensor": "LG04",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w44",
+    "file": "wuhua_w44.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      255960.0,
+      0.0,
+      -10.0,
+      2797960.0
+    ],
+    "grid_col_range": [
+      172,
+      204
+    ],
+    "grid_row_range": [
+      6924,
+      6954
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      255960.0,
+      2797650.0,
+      256290.0,
+      2797960.0
+    ],
+    "window_bbox_utm": [
+      255959.41,
+      2797649.12,
+      256285.62,
+      2797961.51
+    ],
+    "margin_m": {
+      "left": 0.59,
+      "right": -4.38,
+      "top": 1.51,
+      "bottom": 0.88
+    },
+    "grid_in_image_px": [
+      1.07,
+      2.85,
+      600.96,
+      590.34
+    ],
+    "image_size_px": [
+      593,
+      592
+    ],
+    "gsd_m": 0.54,
+    "zoom": 18,
+    "capture": {
+      "date": "20221209",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w45",
+    "file": "wuhua_w45.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      271080.0,
+      0.0,
+      -10.0,
+      2793020.0
+    ],
+    "grid_col_range": [
+      1684,
+      1716
+    ],
+    "grid_row_range": [
+      7418,
+      7449
+    ],
+    "grid_shape": [
+      33,
+      32
+    ],
+    "grid_bbox_utm": [
+      271080.0,
+      2792700.0,
+      271410.0,
+      2793020.0
+    ],
+    "window_bbox_utm": [
+      271083.22,
+      2792702.32,
+      271409.15,
+      2793015.16
+    ],
+    "margin_m": {
+      "left": -3.22,
+      "right": -0.85,
+      "top": -4.84,
+      "bottom": -2.32
+    },
+    "grid_in_image_px": [
+      -5.86,
+      -9.15,
+      594.54,
+      596.39
+    ],
+    "image_size_px": [
+      593,
+      592
+    ],
+    "gsd_m": 0.5402,
+    "zoom": 18,
+    "capture": {
+      "date": "20230105",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w46",
+    "file": "wuhua_w46.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      255400.0,
+      0.0,
+      -10.0,
+      2786800.0
+    ],
+    "grid_col_range": [
+      116,
+      147
+    ],
+    "grid_row_range": [
+      8040,
+      8070
+    ],
+    "grid_shape": [
+      32,
+      31
+    ],
+    "grid_bbox_utm": [
+      255400.0,
+      2786490.0,
+      255720.0,
+      2786800.0
+    ],
+    "window_bbox_utm": [
+      255396.19,
+      2786490.8,
+      255722.13,
+      2786803.46
+    ],
+    "margin_m": {
+      "left": 3.81,
+      "right": 2.13,
+      "top": 3.46,
+      "bottom": -0.8
+    },
+    "grid_in_image_px": [
+      6.91,
+      6.56,
+      588.13,
+      593.52
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5404,
+    "zoom": 18,
+    "capture": {
+      "date": "20230126",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w47",
+    "file": "wuhua_w47.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      262560.0,
+      0.0,
+      -10.0,
+      2781990.0
+    ],
+    "grid_col_range": [
+      832,
+      864
+    ],
+    "grid_row_range": [
+      8521,
+      8551
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      262560.0,
+      2781680.0,
+      262890.0,
+      2781990.0
+    ],
+    "window_bbox_utm": [
+      262559.63,
+      2781678.0,
+      262885.47,
+      2781990.4
+    ],
+    "margin_m": {
+      "left": 0.37,
+      "right": -4.53,
+      "top": 0.4,
+      "bottom": 2.0
+    },
+    "grid_in_image_px": [
+      0.66,
+      0.75,
+      600.23,
+      587.22
+    ],
+    "image_size_px": [
+      592,
+      591
+    ],
+    "gsd_m": 0.5406,
+    "zoom": 18,
+    "capture": {
+      "date": "20250311",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "wuhua_w48",
+    "file": "wuhua_w48.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32648",
+    "grid_transform": [
+      10.0,
+      0.0,
+      267360.0,
+      0.0,
+      -10.0,
+      2787310.0
+    ],
+    "grid_col_range": [
+      1312,
+      1344
+    ],
+    "grid_row_range": [
+      7989,
+      8019
+    ],
+    "grid_shape": [
+      33,
+      31
+    ],
+    "grid_bbox_utm": [
+      267360.0,
+      2787000.0,
+      267690.0,
+      2787310.0
+    ],
+    "window_bbox_utm": [
+      267363.52,
+      2787001.26,
+      267689.13,
+      2787314.17
+    ],
+    "margin_m": {
+      "left": -3.52,
+      "right": -0.87,
+      "top": 4.17,
+      "bottom": -1.26
+    },
+    "grid_in_image_px": [
+      -6.41,
+      7.88,
+      593.58,
+      594.38
+    ],
+    "image_size_px": [
+      592,
+      592
+    ],
+    "gsd_m": 0.5404,
+    "zoom": 18,
+    "capture": {
+      "date": "20250410",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  }
+]

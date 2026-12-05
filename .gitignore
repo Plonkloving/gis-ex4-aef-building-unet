@@ -1,0 +1,80 @@
+# ---------- 大型数据（可重新获取） ----------
+# AEF 原始瓦片与拼接成品：约 17 GB，从 Source Cooperative 下载
+data/aef/
+
+# AEF 空间索引：78 MB，可从 source.coop 获取
+data/index/
+
+# Esri 标注影像：288 MB，受服务条款约束，不公开发布
+# 使用者需按 docs 说明自行获取
+data/esri/
+
+# 训练数据集 npz：可由 scripts/local/07_rebuild_dataset.py 重建
+data/dataset/
+
+# 标注工作目录的中间产物（保留 unet_labels 下的标签 PNG）
+data/label/Annotations/
+data/label/grid/
+data/label/_stale/
+
+# ---------- 模型权重与推理中间产物 ----------
+# 只保留 v12_aligned/best.pth；其余版本与 last.pth 不入库
+scripts/AEF-U-NET/outputs/*/last.pth
+scripts/AEF-U-NET/outputs/final/
+scripts/AEF-U-NET/outputs/full/
+scripts/AEF-U-NET/outputs/run_*/
+scripts/AEF-U-NET/outputs/smoke_*/
+scripts/AEF-U-NET/outputs/v2/
+scripts/AEF-U-NET/outputs/v3/
+scripts/AEF-U-NET/outputs/v4/
+scripts/AEF-U-NET/outputs/v5/
+scripts/AEF-U-NET/outputs/v6/
+scripts/AEF-U-NET/outputs/v7/
+scripts/AEF-U-NET/outputs/v8/
+scripts/AEF-U-NET/outputs/v9/
+scripts/AEF-U-NET/outputs/v10/
+scripts/AEF-U-NET/outputs/v11/
+scripts/AEF-U-NET/outputs/v12/
+scripts/AEF-U-NET/outputs/v13/
+
+# 分块推理的条带缓存与概率图（打包在 release zip 中）
+scripts/AEF-U-NET/outputs/*/map/_tiles/
+scripts/AEF-U-NET/outputs/*/map/*_prob.tif
+
+# ---------- 发布包（走 GitHub Release 附件） ----------
+release/
+.release_stage/
+
+# ---------- 工具与缓存 ----------
+# Mimosa 安全扫描的会话缓存
+.mimosa/
+
+# 对齐后的影像副本（中间产物，可由脚本重新生成）
+data/aligned/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---------- 环境与工具 ----------
+.venv/
+venv/
+.idea/
+.vscode/
+*.whl
+
+# ---------- 系统 ----------
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---------- 压缩包（内容已在 scripts/U-Net/ 展开） ----------
+*.rar
+*.7z
+
+# ---------- QGIS 临时文件 ----------
+*.qgz~
+*.aux.xml
