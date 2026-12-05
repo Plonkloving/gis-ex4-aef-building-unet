@@ -1,6 +1,6 @@
-# 实验四：AEF + U-Net 建筑提取与零样本迁移
+# AEF + U-Net 建筑提取与零样本迁移
 
-《地理信息科学理论、方法与应用》实验四。以 **AlphaEarth Foundations (AEF) 年度 64 维卫星嵌入**为输入，训练 U-Net 在昆明市五华区提取建筑物；以徐州市云龙区作为零样本迁移目标域。
+以 **AlphaEarth Foundations (AEF) 年度 64 维卫星嵌入**为输入，训练 U-Net 在昆明市五华区提取建筑物；以徐州市云龙区作为零样本迁移目标域。
 
 数据来源：[Taylor Geospatial Institute / Source Cooperative AEF v1 Annual](https://source.coop/tge-labs/aef)，2024 年度，10 m 分辨率。
 
