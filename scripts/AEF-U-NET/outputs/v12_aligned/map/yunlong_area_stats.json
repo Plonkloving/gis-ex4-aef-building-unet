@@ -1,0 +1,41 @@
+{
+  "threshold": 0.5,
+  "district": "yunlong_320303",
+  "resolution_m": 10,
+  "zero_shot": {
+    "n_pixels": 1135547,
+    "area_km2": 113.55,
+    "n_built": 10254,
+    "built_frac": 0.009,
+    "built_area_km2": 1.03,
+    "prob_quantiles": {
+      "0.5": 0.0,
+      "0.75": 0.0,
+      "0.9": 0.0001,
+      "0.95": 0.0005,
+      "0.99": 0.4177
+    },
+    "prob_mean": 0.0093
+  },
+  "finetuned_5win": {
+    "n_pixels": 1135547,
+    "area_km2": 113.55,
+    "n_built": 180581,
+    "built_frac": 0.159,
+    "built_area_km2": 18.06,
+    "prob_quantiles": {
+      "0.5": 0.0001,
+      "0.75": 0.1449,
+      "0.9": 0.7246,
+      "0.95": 0.8677,
+      "0.99": 0.9756
+    },
+    "prob_mean": 0.1578
+  },
+  "agreement": {
+    "both_built": 4604,
+    "only_zero": 5650,
+    "only_ft": 175977,
+    "iou_between_versions": 0.0247
+  }
+}

@@ -607,6 +607,8 @@ def main():
     ap.add_argument("--threshold", type=float, default=0.5)
     ap.add_argument("--tag", default="",
                     help="产物文件名后缀，如 lr3e-5，便于横向对比多组参数")
+    ap.add_argument("--save-weights", action="store_true",
+                    help="保存每个规模的微调权重（第一次重复），供全区制图使用")
     ap.add_argument("--no-viz", action="store_true")
     args = ap.parse_args()
 
@@ -732,6 +734,27 @@ def main():
                     % (n_frozen / 1e6, n_train / 1e6))
             r = evaluate(m, feat, label, valid, ids, EVAL_WINDOWS,
                          center, device, mean, std, args.threshold)
+
+            # 只保存第一次重复的权重：多次重复是为了给指标估标准差，
+            # 存哪一份对下游制图没有区别。评估完再存，能把目标域
+            # IoU 一并写进 checkpoint，且避免分两次写同一份大文件。
+            if rep == 0 and args.save_weights:
+                save_model_ckpt({
+                    "epoch": args.epochs,
+                    "state_dict": m.state_dict(),
+                    "val_iou": None,
+                    "model_kwargs": kw,
+                    "finetune": {
+                        "n_windows": len(wins), "n_patches": n_patch,
+                        "windows": wins, "lr": args.lr,
+                        "epochs": args.epochs, "seed": 1000 + rep,
+                        "frozen": "input_proj + inc + down1..down4",
+                        "trainable": "up1..up4 + outc",
+                        "source_run": "v12_aligned",
+                    },
+                    "target_iou": round(r["iou"], 4),
+                }, args.tag, len(wins))
+
             ious.append(r["iou"]); macros.append(r["macro_iou"])
             actives.append(r["active_macro_iou"])
             f1s.append(r["f1"]); precs.append(r["precision"])
@@ -787,6 +810,24 @@ def main():
         make_plot(curve, zero, args.tag)
 
     return 0
+
+
+def save_model_ckpt(ck, tag, n_win):
+    """
+    保存微调权重到 outputs/v12_aligned/fewshot/n<N>_<tag>/best.pth。
+
+    目录名由固定前缀 + 整数窗数 + 白名单化的 tag 组成，
+    不含任何外部路径片段；写入前再校验父目录，防止越界。
+    """
+    safe_tag = "".join(ch for ch in str(tag) if ch.isalnum() or ch in "_-")
+    name = "n%d" % n_win + ("_" + safe_tag if safe_tag else "")
+    d = OUT_DIR / name
+    d.mkdir(parents=True, exist_ok=True)
+    dest = (d / "best.pth").resolve()
+    if dest.parent != d.resolve():
+        raise SystemExit("拒绝写入结果目录之外：" + str(dest))
+    torch.save(ck, dest)
+    log("    权重已保存 %s" % dest)
 
 
 def _csv_text(rows):

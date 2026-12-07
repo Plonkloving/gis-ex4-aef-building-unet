@@ -23,6 +23,8 @@
 > 零样本在云龙 24 窗上 IoU 0.1214，其中 13 窗直接预测为空。补 5 个云龙标注窗做解码器微调后，4 个留出窗的 IoU 从 0.2813 升到 0.3457，但 w11 从 0.6044 降到 0.5697；继续加到 10/15/20 窗反而回落到 0.25 左右。
 >
 > 结论：零样本失败源于决策边界未适配而非特征不可用；微调是"把已有能力摊平"（牺牲少数已成功的窗去激活大量全空窗），加标注不会自动变好——云龙高密标注窗太少，微调池无法覆盖评价集的密度。
+>
+> **全区制图**：用 5 窗微调权重对云龙区（113.55 km²）做全域推理，建筑占比从零样本的 0.90% 升到 15.90%（1.03 → 18.06 km²），两版二值 IoU 仅 0.0247。但微调图呈"撒盐状"分布，看不出街区结构——精确率只有 0.417，模型在多报。**标注窗内 IoU 0.3457 不等于全域制图可用**，这是跨域评价只看窗级指标会踩的坑。
 
 ## 方法要点
 
@@ -59,6 +61,7 @@
 │   ├── predict_cross_domain.py  零样本跨域推理与评价
 │   ├── finetune_fewshot.py      少样本微调曲线（冻结编码器）
 │   ├── eval_bidirectional.py    微调后源域/目标域双向评估
+│   ├── map_yunlong_fewshot.py   云龙区制图对比（边界裁剪 + 四联图）
 │   ├── viz_compare.py           AEF 特征与二分类结果对比图
 │   └── outputs/v12_aligned/     最优模型、制图结果、微调与迁移指标
 ├── data/
@@ -139,6 +142,28 @@ python eval_bidirectional.py --sizes 5 --repeats 3
 ```
 
 `finetune_fewshot.py` 启动时会自动核对 npz 与 VRT 是否逐像素一致，不一致直接报错——训练与推理读不同数据源会让跨域指标失去意义。
+
+**6. 全区制图（第三轮）**
+
+```bash
+cd scripts/AEF-U-NET
+
+# 微调权重（--save-weights 才会写出 best.pth）
+python finetune_fewshot.py --sizes 5 --repeats 1 --tag n5_map \
+    --save-weights --no-viz
+
+# 全域推理，各约 25 分钟（16 条带，中断后重跑会跳过已完成条带）
+python predict_tiled.py --run v12_aligned --domain yunlong --rows 512 \
+    --out-name yunlong_zero
+python predict_tiled.py --run v12_aligned --domain yunlong --rows 512 \
+    --weights outputs/v12_aligned/fewshot/n5_n5_map/best.pth \
+    --out-name yunlong_ft_n5_test
+
+# 按行政边界裁剪 + 对比图
+python map_yunlong_fewshot.py
+```
+
+`--out-name` 决定输出文件名前缀，缺省为域名；不指定会覆盖既有制图结果。概率图约 73–86 MB，按 `.gitignore` 不入库，可由 `_tiles/` 条带缓存重新合并。
 
 ## 数据集与标注
 
