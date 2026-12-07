@@ -123,7 +123,7 @@ def load_data_for_run(run_dir, cfg, domain):
         npz = str(DATA_DIR / ("%s_patches.npz" % domain))
         stats_path = str(DATA_DIR / "norm_stats.json")
 
-    d = np.load(npz, allow_pickle=True)
+    d = np.load(npz, allow_pickle=False)
     s = json.load(open(stats_path, "r", encoding="utf-8"))
     mean = np.array(s["mean"], dtype=np.float32)
     std = np.array(s["std"], dtype=np.float32)

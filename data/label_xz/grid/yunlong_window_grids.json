@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "yunlong_w01",
+    "file": "yunlong_w01.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      521820.0,
+      0.0,
+      -10.0,
+      3783050.0
+    ],
+    "grid_col_range": [
+      2182,
+      2213
+    ],
+    "grid_row_range": [
+      6719,
+      6750
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      521820.0,
+      3782730.0,
+      522140.0,
+      3783050.0
+    ],
+    "window_bbox_utm": [
+      521816.68,
+      3782727.88,
+      522136.24,
+      3783047.47
+    ],
+    "margin_m": {
+      "left": 3.32,
+      "right": -3.76,
+      "top": -2.53,
+      "bottom": 2.12
+    },
+    "grid_in_image_px": [
+      6.74,
+      -5.13,
+      655.63,
+      643.7
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.494,
+    "zoom": 18,
+    "capture": {
+      "date": "20251022",
+      "res_m": "0.5",
+      "sensor": "WV02",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w02",
+    "file": "yunlong_w02.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      522460.0,
+      0.0,
+      -10.0,
+      3791940.0
+    ],
+    "grid_col_range": [
+      2246,
+      2277
+    ],
+    "grid_row_range": [
+      5830,
+      5861
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      522460.0,
+      3791620.0,
+      522780.0,
+      3791940.0
+    ],
+    "window_bbox_utm": [
+      522457.76,
+      3791623.92,
+      522776.99,
+      3791943.73
+    ],
+    "margin_m": {
+      "left": 2.24,
+      "right": -3.01,
+      "top": 3.73,
+      "bottom": -3.92
+    },
+    "grid_in_image_px": [
+      4.55,
+      7.56,
+      654.1,
+      656.96
+    ],
+    "image_size_px": [
+      648,
+      649
+    ],
+    "gsd_m": 0.4935,
+    "zoom": 18,
+    "capture": {
+      "date": "20251022",
+      "res_m": "0.5",
+      "sensor": "WV02",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w03",
+    "file": "yunlong_w03.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      523450.0,
+      0.0,
+      -10.0,
+      3791950.0
+    ],
+    "grid_col_range": [
+      2345,
+      2376
+    ],
+    "grid_row_range": [
+      5829,
+      5860
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      523450.0,
+      3791630.0,
+      523770.0,
+      3791950.0
+    ],
+    "window_bbox_utm": [
+      523449.9,
+      3791626.35,
+      523769.59,
+      3791946.19
+    ],
+    "margin_m": {
+      "left": 0.1,
+      "right": -0.41,
+      "top": -3.81,
+      "bottom": 3.65
+    },
+    "grid_in_image_px": [
+      0.21,
+      -7.73,
+      649.83,
+      641.6
+    ],
+    "image_size_px": [
+      649,
+      649
+    ],
+    "gsd_m": 0.4935,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w04",
+    "file": "yunlong_w04.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      524780.0,
+      0.0,
+      -10.0,
+      3788990.0
+    ],
+    "grid_col_range": [
+      2478,
+      2509
+    ],
+    "grid_row_range": [
+      6125,
+      6156
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      524780.0,
+      3788670.0,
+      525100.0,
+      3788990.0
+    ],
+    "window_bbox_utm": [
+      524781.24,
+      3788666.02,
+      525100.5,
+      3788985.52
+    ],
+    "margin_m": {
+      "left": -1.24,
+      "right": 0.5,
+      "top": -4.48,
+      "bottom": 3.98
+    },
+    "grid_in_image_px": [
+      -2.52,
+      -9.1,
+      646.98,
+      639.94
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4937,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w05",
+    "file": "yunlong_w05.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      524780.0,
+      0.0,
+      -10.0,
+      3789970.0
+    ],
+    "grid_col_range": [
+      2478,
+      2509
+    ],
+    "grid_row_range": [
+      6027,
+      6058
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      524780.0,
+      3789650.0,
+      525100.0,
+      3789970.0
+    ],
+    "window_bbox_utm": [
+      524778.63,
+      3789654.37,
+      525097.85,
+      3789973.83
+    ],
+    "margin_m": {
+      "left": 1.37,
+      "right": -2.15,
+      "top": 3.83,
+      "bottom": -4.37
+    },
+    "grid_in_image_px": [
+      2.78,
+      7.76,
+      652.35,
+      656.86
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4936,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w06",
+    "file": "yunlong_w06.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      525450.0,
+      0.0,
+      -10.0,
+      3786350.0
+    ],
+    "grid_col_range": [
+      2545,
+      2576
+    ],
+    "grid_row_range": [
+      6389,
+      6420
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      525450.0,
+      3786030.0,
+      525770.0,
+      3786350.0
+    ],
+    "window_bbox_utm": [
+      525449.86,
+      3786032.19,
+      525769.19,
+      3786351.8
+    ],
+    "margin_m": {
+      "left": 0.14,
+      "right": -0.81,
+      "top": 1.8,
+      "bottom": -2.19
+    },
+    "grid_in_image_px": [
+      0.29,
+      3.66,
+      649.64,
+      652.45
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4938,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w07",
+    "file": "yunlong_w07.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      525770.0,
+      0.0,
+      -10.0,
+      3790960.0
+    ],
+    "grid_col_range": [
+      2577,
+      2608
+    ],
+    "grid_row_range": [
+      5928,
+      5959
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      525770.0,
+      3790640.0,
+      526090.0,
+      3790960.0
+    ],
+    "window_bbox_utm": [
+      525768.26,
+      3790644.79,
+      526087.43,
+      3790964.25
+    ],
+    "margin_m": {
+      "left": 1.74,
+      "right": -2.57,
+      "top": 4.25,
+      "bottom": -4.79
+    },
+    "grid_in_image_px": [
+      3.53,
+      8.62,
+      653.22,
+      657.72
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4936,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w08",
+    "file": "yunlong_w08.png",
+    "tier": "高密度建成区",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      525450.0,
+      0.0,
+      -10.0,
+      3787340.0
+    ],
+    "grid_col_range": [
+      2545,
+      2576
+    ],
+    "grid_row_range": [
+      6290,
+      6321
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      525450.0,
+      3787020.0,
+      525770.0,
+      3787340.0
+    ],
+    "window_bbox_utm": [
+      525447.18,
+      3787020.81,
+      525766.48,
+      3787340.39
+    ],
+    "margin_m": {
+      "left": 2.82,
+      "right": -3.52,
+      "top": 0.39,
+      "bottom": -0.81
+    },
+    "grid_in_image_px": [
+      5.73,
+      0.79,
+      655.15,
+      649.65
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4938,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w09",
+    "file": "yunlong_w09.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      526770.0,
+      0.0,
+      -10.0,
+      3787010.0
+    ],
+    "grid_col_range": [
+      2677,
+      2708
+    ],
+    "grid_row_range": [
+      6323,
+      6354
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      526770.0,
+      3786690.0,
+      527090.0,
+      3787010.0
+    ],
+    "window_bbox_utm": [
+      526772.28,
+      3786694.97,
+      527091.55,
+      3787014.6
+    ],
+    "margin_m": {
+      "left": -2.28,
+      "right": 1.55,
+      "top": 4.6,
+      "bottom": -4.97
+    },
+    "grid_in_image_px": [
+      -4.63,
+      9.33,
+      644.86,
+      658.08
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4938,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w10",
+    "file": "yunlong_w10.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      523780.0,
+      0.0,
+      -10.0,
+      3790960.0
+    ],
+    "grid_col_range": [
+      2378,
+      2409
+    ],
+    "grid_row_range": [
+      5928,
+      5959
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      523780.0,
+      3790640.0,
+      524100.0,
+      3790960.0
+    ],
+    "window_bbox_utm": [
+      523783.28,
+      3790639.54,
+      524102.51,
+      3790958.93
+    ],
+    "margin_m": {
+      "left": -3.28,
+      "right": 2.51,
+      "top": -1.07,
+      "bottom": 0.46
+    },
+    "grid_in_image_px": [
+      -6.66,
+      -2.16,
+      642.91,
+      647.07
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4936,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w11",
+    "file": "yunlong_w11.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      526440.0,
+      0.0,
+      -10.0,
+      3788000.0
+    ],
+    "grid_col_range": [
+      2644,
+      2675
+    ],
+    "grid_row_range": [
+      6224,
+      6255
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      526440.0,
+      3787680.0,
+      526760.0,
+      3788000.0
+    ],
+    "window_bbox_utm": [
+      526438.44,
+      3787682.58,
+      526757.69,
+      3788002.17
+    ],
+    "margin_m": {
+      "left": 1.56,
+      "right": -2.31,
+      "top": 2.17,
+      "bottom": -2.58
+    },
+    "grid_in_image_px": [
+      3.16,
+      4.4,
+      652.69,
+      653.23
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4937,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w12",
+    "file": "yunlong_w12.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      527770.0,
+      0.0,
+      -10.0,
+      3783720.0
+    ],
+    "grid_col_range": [
+      2777,
+      2808
+    ],
+    "grid_row_range": [
+      6652,
+      6683
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      527770.0,
+      3783400.0,
+      528090.0,
+      3783720.0
+    ],
+    "window_bbox_utm": [
+      527774.7,
+      3783402.93,
+      528094.03,
+      3783722.7
+    ],
+    "margin_m": {
+      "left": -4.7,
+      "right": 4.03,
+      "top": 2.7,
+      "bottom": -2.93
+    },
+    "grid_in_image_px": [
+      -9.53,
+      5.47,
+      639.81,
+      653.93
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4939,
+    "zoom": 18,
+    "capture": {
+      "date": "20250210",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w13",
+    "file": "yunlong_w13.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      524460.0,
+      0.0,
+      -10.0,
+      3786350.0
+    ],
+    "grid_col_range": [
+      2446,
+      2477
+    ],
+    "grid_row_range": [
+      6389,
+      6420
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      524460.0,
+      3786030.0,
+      524780.0,
+      3786350.0
+    ],
+    "window_bbox_utm": [
+      524457.13,
+      3786029.56,
+      524776.49,
+      3786349.13
+    ],
+    "margin_m": {
+      "left": 2.87,
+      "right": -3.51,
+      "top": -0.87,
+      "bottom": 0.44
+    },
+    "grid_in_image_px": [
+      5.83,
+      -1.76,
+      655.12,
+      647.1
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4938,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w14",
+    "file": "yunlong_w14.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      526780.0,
+      0.0,
+      -10.0,
+      3785700.0
+    ],
+    "grid_col_range": [
+      2678,
+      2709
+    ],
+    "grid_row_range": [
+      6454,
+      6485
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      526780.0,
+      3785380.0,
+      527100.0,
+      3785700.0
+    ],
+    "window_bbox_utm": [
+      526776.04,
+      3785377.24,
+      527095.35,
+      3785696.91
+    ],
+    "margin_m": {
+      "left": 3.96,
+      "right": -4.65,
+      "top": -3.09,
+      "bottom": 2.76
+    },
+    "grid_in_image_px": [
+      8.04,
+      -6.27,
+      657.43,
+      642.4
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4938,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w15",
+    "file": "yunlong_w15.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      525770.0,
+      0.0,
+      -10.0,
+      3789980.0
+    ],
+    "grid_col_range": [
+      2577,
+      2608
+    ],
+    "grid_row_range": [
+      6026,
+      6057
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      525770.0,
+      3789660.0,
+      526090.0,
+      3789980.0
+    ],
+    "window_bbox_utm": [
+      525770.98,
+      3789657.04,
+      526090.18,
+      3789976.54
+    ],
+    "margin_m": {
+      "left": -0.98,
+      "right": 0.18,
+      "top": -3.46,
+      "bottom": 2.96
+    },
+    "grid_in_image_px": [
+      -1.98,
+      -7.03,
+      647.64,
+      642.0
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4936,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w16",
+    "file": "yunlong_w16.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      527760.0,
+      0.0,
+      -10.0,
+      3787680.0
+    ],
+    "grid_col_range": [
+      2776,
+      2807
+    ],
+    "grid_row_range": [
+      6256,
+      6287
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      527760.0,
+      3787360.0,
+      528080.0,
+      3787680.0
+    ],
+    "window_bbox_utm": [
+      527763.0,
+      3787356.9,
+      528082.2,
+      3787676.54
+    ],
+    "margin_m": {
+      "left": -3.0,
+      "right": 2.2,
+      "top": -3.46,
+      "bottom": 3.1
+    },
+    "grid_in_image_px": [
+      -6.09,
+      -7.0,
+      643.53,
+      641.71
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4937,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w17",
+    "file": "yunlong_w17.png",
+    "tier": "一般城区/城郊",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      526450.0,
+      0.0,
+      -10.0,
+      3784050.0
+    ],
+    "grid_col_range": [
+      2645,
+      2676
+    ],
+    "grid_row_range": [
+      6619,
+      6650
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      526450.0,
+      3783730.0,
+      526770.0,
+      3784050.0
+    ],
+    "window_bbox_utm": [
+      526449.58,
+      3783728.75,
+      526768.96,
+      3784048.46
+    ],
+    "margin_m": {
+      "left": 0.42,
+      "right": -1.04,
+      "top": -1.54,
+      "bottom": 1.25
+    },
+    "grid_in_image_px": [
+      0.85,
+      -3.12,
+      650.11,
+      645.47
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4939,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w18",
+    "file": "yunlong_w18.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      524780.0,
+      0.0,
+      -10.0,
+      3790960.0
+    ],
+    "grid_col_range": [
+      2478,
+      2509
+    ],
+    "grid_row_range": [
+      5928,
+      5959
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      524780.0,
+      3790640.0,
+      525100.0,
+      3790960.0
+    ],
+    "window_bbox_utm": [
+      524776.02,
+      3790642.11,
+      525095.21,
+      3790961.54
+    ],
+    "margin_m": {
+      "left": 3.98,
+      "right": -4.79,
+      "top": 1.54,
+      "bottom": -2.11
+    },
+    "grid_in_image_px": [
+      8.08,
+      3.12,
+      657.72,
+      652.29
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4936,
+    "zoom": 18,
+    "capture": {
+      "date": "20251125",
+      "res_m": "0.46",
+      "sensor": "GE01",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w19",
+    "file": "yunlong_w19.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      529440.0,
+      0.0,
+      -10.0,
+      3779770.0
+    ],
+    "grid_col_range": [
+      2944,
+      2975
+    ],
+    "grid_row_range": [
+      7047,
+      7078
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      529440.0,
+      3779450.0,
+      529760.0,
+      3779770.0
+    ],
+    "window_bbox_utm": [
+      529442.93,
+      3779452.34,
+      529761.85,
+      3779772.29
+    ],
+    "margin_m": {
+      "left": -2.93,
+      "right": 1.85,
+      "top": 2.29,
+      "bottom": -2.34
+    },
+    "grid_in_image_px": [
+      -5.94,
+      4.65,
+      643.25,
+      652.73
+    ],
+    "image_size_px": [
+      647,
+      648
+    ],
+    "gsd_m": 0.4942,
+    "zoom": 18,
+    "capture": {
+      "date": "20241128",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w20",
+    "file": "yunlong_w20.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      517830.0,
+      0.0,
+      -10.0,
+      3791270.0
+    ],
+    "grid_col_range": [
+      1783,
+      1814
+    ],
+    "grid_row_range": [
+      5897,
+      5927
+    ],
+    "grid_shape": [
+      32,
+      31
+    ],
+    "grid_bbox_utm": [
+      517830.0,
+      3790960.0,
+      518150.0,
+      3791270.0
+    ],
+    "window_bbox_utm": [
+      517827.71,
+      3790955.71,
+      518147.13,
+      3791274.89
+    ],
+    "margin_m": {
+      "left": 2.29,
+      "right": -2.87,
+      "top": 4.89,
+      "bottom": 4.29
+    },
+    "grid_in_image_px": [
+      4.64,
+      9.92,
+      653.83,
+      639.29
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4935,
+    "zoom": 18,
+    "capture": {
+      "date": "20251022",
+      "res_m": "0.5",
+      "sensor": "WV02",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w21",
+    "file": "yunlong_w21.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      526130.0,
+      0.0,
+      -10.0,
+      3781410.0
+    ],
+    "grid_col_range": [
+      2613,
+      2644
+    ],
+    "grid_row_range": [
+      6883,
+      6914
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      526130.0,
+      3781090.0,
+      526450.0,
+      3781410.0
+    ],
+    "window_bbox_utm": [
+      526125.75,
+      3781090.85,
+      526445.24,
+      3781410.64
+    ],
+    "margin_m": {
+      "left": 4.25,
+      "right": -4.76,
+      "top": 0.64,
+      "bottom": -0.85
+    },
+    "grid_in_image_px": [
+      8.61,
+      1.3,
+      657.66,
+      649.71
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4941,
+    "zoom": 18,
+    "capture": {
+      "date": "20250210",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w22",
+    "file": "yunlong_w22.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      521800.0,
+      0.0,
+      -10.0,
+      3789970.0
+    ],
+    "grid_col_range": [
+      2180,
+      2211
+    ],
+    "grid_row_range": [
+      6027,
+      6058
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      521800.0,
+      3789650.0,
+      522120.0,
+      3789970.0
+    ],
+    "window_bbox_utm": [
+      521800.6,
+      3789646.97,
+      522119.92,
+      3789966.33
+    ],
+    "margin_m": {
+      "left": -0.6,
+      "right": -0.08,
+      "top": -3.67,
+      "bottom": 3.03
+    },
+    "grid_in_image_px": [
+      -1.21,
+      -7.46,
+      648.15,
+      641.85
+    ],
+    "image_size_px": [
+      648,
+      648
+    ],
+    "gsd_m": 0.4936,
+    "zoom": 18,
+    "capture": {
+      "date": "20251022",
+      "res_m": "0.5",
+      "sensor": "WV02",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w23",
+    "file": "yunlong_w23.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      521470.0,
+      0.0,
+      -10.0,
+      3790950.0
+    ],
+    "grid_col_range": [
+      2147,
+      2178
+    ],
+    "grid_row_range": [
+      5929,
+      5960
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      521470.0,
+      3790630.0,
+      521790.0,
+      3790950.0
+    ],
+    "window_bbox_utm": [
+      521467.39,
+      3790633.95,
+      521787.19,
+      3790953.26
+    ],
+    "margin_m": {
+      "left": 2.61,
+      "right": -2.81,
+      "top": 3.26,
+      "bottom": -3.95
+    },
+    "grid_in_image_px": [
+      5.3,
+      6.62,
+      654.71,
+      656.02
+    ],
+    "image_size_px": [
+      649,
+      648
+    ],
+    "gsd_m": 0.4936,
+    "zoom": 18,
+    "capture": {
+      "date": "20251022",
+      "res_m": "0.5",
+      "sensor": "WV02",
+      "source": "Vantor"
+    }
+  },
+  {
+    "id": "yunlong_w24",
+    "file": "yunlong_w24.png",
+    "tier": "稀疏/边缘",
+    "crs": "EPSG:32650",
+    "grid_transform": [
+      10.0,
+      0.0,
+      527450.0,
+      0.0,
+      -10.0,
+      3781080.0
+    ],
+    "grid_col_range": [
+      2745,
+      2776
+    ],
+    "grid_row_range": [
+      6916,
+      6947
+    ],
+    "grid_shape": [
+      32,
+      32
+    ],
+    "grid_bbox_utm": [
+      527450.0,
+      3780760.0,
+      527770.0,
+      3781080.0
+    ],
+    "window_bbox_utm": [
+      527451.72,
+      3780764.89,
+      527770.67,
+      3781084.74
+    ],
+    "margin_m": {
+      "left": -1.72,
+      "right": 0.67,
+      "top": 4.74,
+      "bottom": -4.89
+    },
+    "grid_in_image_px": [
+      -3.48,
+      9.6,
+      645.64,
+      657.9
+    ],
+    "image_size_px": [
+      647,
+      648
+    ],
+    "gsd_m": 0.4941,
+    "zoom": 18,
+    "capture": {
+      "date": "20250210",
+      "res_m": "0.31",
+      "sensor": "WV03",
+      "source": "Vantor"
+    }
+  }
+]

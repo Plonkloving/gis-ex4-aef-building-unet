@@ -345,7 +345,7 @@ def main() -> int:
 
     # 标准化：只用五华训练 patch
     if "wuhua" in logs:
-        d = np.load(OUT / "wuhua_patches.npz", allow_pickle=True)
+        d = np.load(OUT / "wuhua_patches.npz", allow_pickle=False)
         feat, valid = d["feat"], d["valid"]
         m = valid[..., None]
         n = max(1, int(m.sum()))

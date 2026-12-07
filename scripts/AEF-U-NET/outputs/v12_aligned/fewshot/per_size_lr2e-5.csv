@@ -1,0 +1,2 @@
+﻿n_windows,n_patches,iou,std_iou,macro_iou,active_macro_iou,f1,precision,recall,repeats
+10,490,0.3306,0.0,0.2688,0.2688,0.4969,0.4905,0.5034,1

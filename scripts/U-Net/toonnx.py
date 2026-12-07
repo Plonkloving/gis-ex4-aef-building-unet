@@ -50,7 +50,7 @@ def main():
     batch_size = 1
     input_shape = (3,640,512)
 
-    ckpt = torch.load(args.ckpt)
+    ckpt = torch.load(args.ckpt, weights_only=True)
     model.load_state_dict(ckpt['state_dict'])
     model = model.cuda()
 

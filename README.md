@@ -16,7 +16,13 @@
 
 *验证集 3 个空间块（4 / 30 / 34），147 个 patch。*
 
-**核心结论**：AEF 10 m 嵌入能可靠识别**成片建成区**（密集厂区单窗 IoU 达 0.54），但难以稳定提取**零散单体建筑**。这与 AEF 作为区域级地表表征的设计定位一致——它是语义嵌入而非高分辨率影像。
+**核心结论**：AEF 10 m 嵌入能可靠识别**成片建成区**（密集厂区单窗 IoU 达 0.54），但难以稳定识别**零散单体建筑**。这与 AEF 作为区域级地表表征的设计定位一致——它是语义嵌入而非高分辨率影像。
+
+> **第二轮：少样本微调**（详见 [docs/第二轮_少样本微调.md](docs/第二轮_少样本微调.md)）
+>
+> 零样本在云龙 24 窗上 IoU 0.1214，其中 13 窗直接预测为空。补 5 个云龙标注窗做解码器微调后，4 个留出窗的 IoU 从 0.2813 升到 0.3457，但 w11 从 0.6044 降到 0.5697；继续加到 10/15/20 窗反而回落到 0.25 左右。
+>
+> 结论：零样本失败源于决策边界未适配而非特征不可用；微调是"把已有能力摊平"（牺牲少数已成功的窗去激活大量全空窗），加标注不会自动变好——云龙高密标注窗太少，微调池无法覆盖评价集的密度。
 
 ## 方法要点
 
@@ -50,14 +56,19 @@
 │   ├── train_aef.py             训练脚本
 │   ├── predict.py               验证集可视化 + 全区推理
 │   ├── predict_tiled.py         分块推理（支持中断续跑）
+│   ├── predict_cross_domain.py  零样本跨域推理与评价
+│   ├── finetune_fewshot.py      少样本微调曲线（冻结编码器）
+│   ├── eval_bidirectional.py    微调后源域/目标域双向评估
 │   ├── viz_compare.py           AEF 特征与二分类结果对比图
-│   └── outputs/v12_aligned/     最优模型与制图结果
+│   └── outputs/v12_aligned/     最优模型、制图结果、微调与迁移指标
 ├── data/
 │   ├── boundary/                两区行政边界
 │   ├── aligned_existing/        每窗的 AEF 网格定义
-│   └── label/unet_labels/       48 窗的 0/1 标签栅格
+│   ├── label/unet_labels/       五华 48 窗的 0/1 标签栅格
+│   └── label_xz/                云龙 24 窗标注（JSON）与标签栅格
 ├── docs/
-│   └── labelme_SAM环境说明.md   标注环境搭建（含三个版本兼容坑）
+│   ├── labelme_SAM环境说明.md   标注环境搭建（含三个版本兼容坑）
+│   └── 第二轮_少样本微调.md      微调曲线、ΔIoU 分解、数据源一致性修复
 ├── 实验四_实验方案.md
 └── 实验四_实验方案（修订稿）.md
 ```
@@ -112,6 +123,22 @@ python train_aef.py --epochs 120 --depth 3 --base-channels 64 \
 python predict.py --run my_run --mode viz
 python predict_tiled.py --run my_run --domain wuhua --patch 32 --stride 32
 ```
+
+**5. 跨域迁移（第二轮）**
+
+```bash
+# 云龙数据集必须用 --year 2024，与零样本推理读的 VRT 同源
+python scripts/local/07_rebuild_dataset.py \
+    --domain yunlong --year 2024 \
+    --patch-size 32 --stride 4 --out-dir data/dataset/aef
+
+cd scripts/AEF-U-NET
+python predict_cross_domain.py --run v12_aligned     # 零样本基线
+python finetune_fewshot.py --sizes 5 10 15 20 --resume
+python eval_bidirectional.py --sizes 5 --repeats 3
+```
+
+`finetune_fewshot.py` 启动时会自动核对 npz 与 VRT 是否逐像素一致，不一致直接报错——训练与推理读不同数据源会让跨域指标失去意义。
 
 ## 数据集与标注
 

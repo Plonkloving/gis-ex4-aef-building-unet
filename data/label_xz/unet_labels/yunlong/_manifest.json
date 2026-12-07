@@ -1,0 +1,493 @@
+{
+  "domain": "yunlong",
+  "format": "png",
+  "min_ratio": 0.3,
+  "class_map": {
+    "0": "non-building",
+    "1": "building"
+  },
+  "n_converted": 24,
+  "n_empty": 0,
+  "windows": [
+    {
+      "id": "yunlong_w01",
+      "label_file": "yunlong_w01_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 15,
+      "building_px": 106,
+      "total_px": 1024,
+      "ratio": 0.1035,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        521820.0,
+        0.0,
+        -10.0,
+        3783050.0
+      ]
+    },
+    {
+      "id": "yunlong_w02",
+      "label_file": "yunlong_w02_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 12,
+      "building_px": 114,
+      "total_px": 1024,
+      "ratio": 0.1113,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        522460.0,
+        0.0,
+        -10.0,
+        3791940.0
+      ]
+    },
+    {
+      "id": "yunlong_w03",
+      "label_file": "yunlong_w03_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 14,
+      "building_px": 57,
+      "total_px": 1024,
+      "ratio": 0.0557,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        523450.0,
+        0.0,
+        -10.0,
+        3791950.0
+      ]
+    },
+    {
+      "id": "yunlong_w04",
+      "label_file": "yunlong_w04_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 14,
+      "building_px": 37,
+      "total_px": 1024,
+      "ratio": 0.0361,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        524780.0,
+        0.0,
+        -10.0,
+        3788990.0
+      ]
+    },
+    {
+      "id": "yunlong_w05",
+      "label_file": "yunlong_w05_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 21,
+      "building_px": 45,
+      "total_px": 1024,
+      "ratio": 0.0439,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        524780.0,
+        0.0,
+        -10.0,
+        3789970.0
+      ]
+    },
+    {
+      "id": "yunlong_w06",
+      "label_file": "yunlong_w06_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 17,
+      "building_px": 76,
+      "total_px": 1024,
+      "ratio": 0.0742,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        525450.0,
+        0.0,
+        -10.0,
+        3786350.0
+      ]
+    },
+    {
+      "id": "yunlong_w07",
+      "label_file": "yunlong_w07_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 33,
+      "building_px": 101,
+      "total_px": 1024,
+      "ratio": 0.0986,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        525770.0,
+        0.0,
+        -10.0,
+        3790960.0
+      ]
+    },
+    {
+      "id": "yunlong_w08",
+      "label_file": "yunlong_w08_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 28,
+      "building_px": 70,
+      "total_px": 1024,
+      "ratio": 0.0684,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        525450.0,
+        0.0,
+        -10.0,
+        3787340.0
+      ]
+    },
+    {
+      "id": "yunlong_w09",
+      "label_file": "yunlong_w09_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 27,
+      "building_px": 72,
+      "total_px": 1024,
+      "ratio": 0.0703,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        526770.0,
+        0.0,
+        -10.0,
+        3787010.0
+      ]
+    },
+    {
+      "id": "yunlong_w10",
+      "label_file": "yunlong_w10_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 19,
+      "building_px": 195,
+      "total_px": 1024,
+      "ratio": 0.1904,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        523780.0,
+        0.0,
+        -10.0,
+        3790960.0
+      ]
+    },
+    {
+      "id": "yunlong_w11",
+      "label_file": "yunlong_w11_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 15,
+      "building_px": 459,
+      "total_px": 1024,
+      "ratio": 0.4482,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        526440.0,
+        0.0,
+        -10.0,
+        3788000.0
+      ]
+    },
+    {
+      "id": "yunlong_w12",
+      "label_file": "yunlong_w12_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 8,
+      "building_px": 73,
+      "total_px": 1024,
+      "ratio": 0.0713,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        527770.0,
+        0.0,
+        -10.0,
+        3783720.0
+      ]
+    },
+    {
+      "id": "yunlong_w13",
+      "label_file": "yunlong_w13_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 22,
+      "building_px": 75,
+      "total_px": 1024,
+      "ratio": 0.0732,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        524460.0,
+        0.0,
+        -10.0,
+        3786350.0
+      ]
+    },
+    {
+      "id": "yunlong_w14",
+      "label_file": "yunlong_w14_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 17,
+      "building_px": 54,
+      "total_px": 1024,
+      "ratio": 0.0527,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        526780.0,
+        0.0,
+        -10.0,
+        3785700.0
+      ]
+    },
+    {
+      "id": "yunlong_w15",
+      "label_file": "yunlong_w15_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 14,
+      "building_px": 64,
+      "total_px": 1024,
+      "ratio": 0.0625,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        525770.0,
+        0.0,
+        -10.0,
+        3789980.0
+      ]
+    },
+    {
+      "id": "yunlong_w16",
+      "label_file": "yunlong_w16_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 13,
+      "building_px": 45,
+      "total_px": 1024,
+      "ratio": 0.0439,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        527760.0,
+        0.0,
+        -10.0,
+        3787680.0
+      ]
+    },
+    {
+      "id": "yunlong_w17",
+      "label_file": "yunlong_w17_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 19,
+      "building_px": 72,
+      "total_px": 1024,
+      "ratio": 0.0703,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        526450.0,
+        0.0,
+        -10.0,
+        3784050.0
+      ]
+    },
+    {
+      "id": "yunlong_w18",
+      "label_file": "yunlong_w18_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 33,
+      "building_px": 122,
+      "total_px": 1024,
+      "ratio": 0.1191,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        524780.0,
+        0.0,
+        -10.0,
+        3790960.0
+      ]
+    },
+    {
+      "id": "yunlong_w19",
+      "label_file": "yunlong_w19_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 13,
+      "building_px": 34,
+      "total_px": 1024,
+      "ratio": 0.0332,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        529440.0,
+        0.0,
+        -10.0,
+        3779770.0
+      ]
+    },
+    {
+      "id": "yunlong_w20",
+      "label_file": "yunlong_w20_label.png",
+      "cols": 32,
+      "rows": 31,
+      "n_shapes": 28,
+      "building_px": 56,
+      "total_px": 992,
+      "ratio": 0.0565,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        517830.0,
+        0.0,
+        -10.0,
+        3791270.0
+      ]
+    },
+    {
+      "id": "yunlong_w21",
+      "label_file": "yunlong_w21_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 149,
+      "building_px": 417,
+      "total_px": 1024,
+      "ratio": 0.4072,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        526130.0,
+        0.0,
+        -10.0,
+        3781410.0
+      ]
+    },
+    {
+      "id": "yunlong_w22",
+      "label_file": "yunlong_w22_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 25,
+      "building_px": 127,
+      "total_px": 1024,
+      "ratio": 0.124,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        521800.0,
+        0.0,
+        -10.0,
+        3789970.0
+      ]
+    },
+    {
+      "id": "yunlong_w23",
+      "label_file": "yunlong_w23_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 58,
+      "building_px": 257,
+      "total_px": 1024,
+      "ratio": 0.251,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        521470.0,
+        0.0,
+        -10.0,
+        3790950.0
+      ]
+    },
+    {
+      "id": "yunlong_w24",
+      "label_file": "yunlong_w24_label.png",
+      "cols": 32,
+      "rows": 32,
+      "n_shapes": 267,
+      "building_px": 413,
+      "total_px": 1024,
+      "ratio": 0.4033,
+      "empty": false,
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        527450.0,
+        0.0,
+        -10.0,
+        3781080.0
+      ]
+    }
+  ]
+}

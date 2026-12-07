@@ -23,10 +23,12 @@
 
 import argparse
 import csv
+import io
 import json
 import math
 import os
 import sys
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
@@ -72,6 +74,29 @@ POLYGON_TYPES = (None, "polygon", "rectangle", "rotation")
 
 def log(msg):
     print(msg, flush=True)
+
+
+def safe_out(out_dir, filename):
+    """
+    在输出目录下生成文件路径，并确认归一化后仍位于该目录内。
+
+    两道校验：
+      1. 文件名本身不得含路径分隔符或以上级目录片段开头
+      2. realpath 之后，其父目录必须恰好等于输出目录的 realpath
+
+    窗口 ID 来自常量表、文件名是 wid + 固定后缀，理论上不含分隔符；
+    这里统一过一道校验，防止未来改常量表时误引入路径片段，
+    或输出目录被符号链接指向别处导致越界写入。
+    """
+    name = str(filename)
+    if os.sep in name or (os.altsep and os.altsep in name) or name.startswith(".."):
+        raise SystemExit("文件名含路径片段：" + name)
+    root = os.path.realpath(out_dir)
+    joined = os.path.join(os.path.realpath(out_dir), os.path.basename(name))
+    p = os.path.realpath(joined)
+    if os.path.dirname(p) != root:
+        raise SystemExit("拒绝写入输出目录之外：" + p)
+    return p
 
 
 def point_in_polygon(poly, x, y):
@@ -180,12 +205,12 @@ def run(domain, wids, fmt, min_ratio, preview):
         shapes = data.get("shapes", [])
         label = rasterize(shapes, g, min_ratio=min_ratio)
 
-        os.chdir(p["out"])
         name = wid + "_label." + fmt
+        dst = safe_out(p["out"], name)
         if fmt == "png":
-            Image.fromarray(label, mode="L").save(name)
+            Image.fromarray(label, mode="L").save(dst)
         else:
-            np.save(name, label)
+            np.save(dst, label)
 
         nb = int((label == 1).sum())
         tot = int(label.size)
@@ -208,15 +233,16 @@ def run(domain, wids, fmt, min_ratio, preview):
     if missing:
         log("  [警告] " + str(len(missing)) + " 窗无网格：" + str(missing[:5]))
 
-    os.chdir(p["out"])
-    with open("_summary.csv", "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f)
-        w.writerow(["id", "label_file", "cols", "rows", "n_shapes",
-                    "building_px", "total_px", "ratio", "empty"])
-        for r in recs:
-            w.writerow([r["id"], r["label_file"], r["cols"], r["rows"],
-                        r["n_shapes"], r["building_px"], r["total_px"],
-                        r["ratio"], int(r["empty"])])
+    rows_csv = [["id", "label_file", "cols", "rows", "n_shapes",
+                 "building_px", "total_px", "ratio", "empty"]]
+    for r in recs:
+        rows_csv.append([r["id"], r["label_file"], r["cols"], r["rows"],
+                         r["n_shapes"], r["building_px"], r["total_px"],
+                         r["ratio"], int(r["empty"])])
+    buf = io.StringIO()
+    csv.writer(buf).writerows(rows_csv)
+    safe_out(p["out"], "_summary.csv").write_text(buf.getvalue(),
+                                                  encoding="utf-8-sig")
 
     man = {
         "domain": domain,
@@ -227,8 +253,8 @@ def run(domain, wids, fmt, min_ratio, preview):
         "n_empty": sum(1 for r in recs if r["empty"]),
         "windows": recs,
     }
-    with open("_manifest.json", "w", encoding="utf-8") as f:
-        json.dump(man, f, ensure_ascii=False, indent=2)
+    safe_out(p["out"], "_manifest.json").write_text(
+        json.dumps(man, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if preview:
         preview_image(p["anno"], p["out"], domain, recs, fmt)
@@ -259,12 +285,12 @@ def preview_image(anno_dir, out_dir, domain, recs, fmt, n=6):
     if len(picked) == 1:
         axes = axes.reshape(2, 1)
 
-    os.chdir(out_dir)
     for i, r in enumerate(picked):
         wid = r["id"]
         img = Image.open(os.path.join(anno_dir, wid + ".png")).convert("RGB")
-        lab = (np.array(Image.open(r["label_file"])) if fmt == "png"
-               else np.load(r["label_file"]))
+        lab_path = safe_out(out_dir, r["label_file"])
+        lab = (np.array(Image.open(lab_path)) if fmt == "png"
+               else np.load(lab_path))
 
         axes[0, i].imshow(img)
         axes[0, i].set_title(wid, fontsize=9)
@@ -276,7 +302,7 @@ def preview_image(anno_dir, out_dir, domain, recs, fmt, n=6):
 
     fig.suptitle(domain + ": imagery (top) vs label (bottom)", fontsize=11)
     fig.tight_layout()
-    fig.savefig("_preview.png")
+    fig.savefig(safe_out(out_dir, "_preview.png"))
     plt.close(fig)
     log("  预览图 _preview.png")
 
@@ -304,7 +330,6 @@ def main():
     if args.domain in ("yunlong", "all"):
         run("yunlong", YUNLONG_WIDS, args.format, args.min_ratio, pv)
 
-    os.chdir(ROOT)
     log("-" * 64)
     log("输出 unet_labels/<domain>/")
     log("U-Net 读取：arr = np.array(Image.open('wuhua_w19_label.png'))")

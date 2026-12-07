@@ -60,7 +60,7 @@ def main():
     model_s_time = time.time()
     model = Unet(n_channels=3, n_classes=5)
 
-    ckpt = torch.load(args.ckpt, map_location='cpu')
+    ckpt = torch.load(args.ckpt, map_location='cpu', weights_only=True)
 
     model.load_state_dict(ckpt['state_dict'])
 

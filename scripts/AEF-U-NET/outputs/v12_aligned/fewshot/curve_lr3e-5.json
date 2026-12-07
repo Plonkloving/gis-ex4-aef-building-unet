@@ -1,0 +1,138 @@
+{
+  "source_run": "v12_aligned",
+  "target_domain": "yunlong",
+  "data_source": "E:\\GIS理论方法作业\\EX4\\data\\dataset\\aef\\yunlong_patches.npz",
+  "source_consistency": "npz 与 xjfj00v47wpupxe7y-0000000000-0000000000.vrt 逐像素一致",
+  "eval_windows": [
+    "yunlong_w04",
+    "yunlong_w11",
+    "yunlong_w18",
+    "yunlong_w24"
+  ],
+  "threshold": 0.5,
+  "metrics": {
+    "iou": "4 窗合并混淆矩阵，受密集窗 w11/w24 主导",
+    "macro_iou": "4 窗平均，零样本时被 3 个全空窗拉到约 0.15",
+    "active_macro_iou": "只统计 IoU>0 的窗，反映'能识别处有多准'"
+  },
+  "finetune": {
+    "epochs": 40,
+    "lr": 3e-05,
+    "frozen": "input_proj + inc + down1..down4 (forced eval)",
+    "trainable": "up1..up4 + outc",
+    "loss": "0.8*dice + 0.2*bce",
+    "optimizer": "AdamW wd=1e-4, grad clip 5.0",
+    "batch": 16,
+    "repeats": 1
+  },
+  "source_model": {
+    "epoch": 22,
+    "wuhua_val_iou": 0.30560271646859083,
+    "model_kwargs": {
+      "in_channels": 64,
+      "n_classes": 2,
+      "proj_channels": 32,
+      "base_channels": 64,
+      "input_dropout": 0.15,
+      "block_dropout": 0.25,
+      "depth": 3
+    }
+  },
+  "norm_stats": {
+    "source": "outputs/v12_aligned/norm_stats.json",
+    "n_valid_pixels": 84672
+  },
+  "note": "零样本基线在本文件的 4 评价窗上重算（pooled 0.2813），与全区 24 窗的 0.1214 不可直接比较：24 窗含大量全空预测窗，4 窗含零样本唯一成功的 w11。",
+  "curve": [
+    {
+      "n_windows": 0,
+      "n_patches": 0,
+      "iou": 0.2813,
+      "macro_iou": 0.1511,
+      "active_macro_iou": 0.6044,
+      "n_active": 1,
+      "f1": 0.4391,
+      "precision": 0.8853,
+      "recall": 0.2919,
+      "repeats": 1,
+      "std_iou": 0.0,
+      "windows": [],
+      "per_window": {
+        "yunlong_w04": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0,
+          "f1": NaN
+        },
+        "yunlong_w11": {
+          "iou": 0.6044,
+          "precision": 0.8853,
+          "recall": 0.6558,
+          "f1": 0.7534
+        },
+        "yunlong_w18": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0,
+          "f1": NaN
+        },
+        "yunlong_w24": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0,
+          "f1": NaN
+        }
+      }
+    },
+    {
+      "n_windows": 10,
+      "n_patches": 490,
+      "iou": 0.2965,
+      "macro_iou": 0.2364,
+      "active_macro_iou": 0.2364,
+      "f1": 0.4574,
+      "precision": 0.4793,
+      "recall": 0.4374,
+      "repeats": 1,
+      "std_iou": 0.0,
+      "windows": [
+        "yunlong_w02",
+        "yunlong_w03",
+        "yunlong_w07",
+        "yunlong_w10",
+        "yunlong_w12",
+        "yunlong_w14",
+        "yunlong_w15",
+        "yunlong_w21",
+        "yunlong_w22",
+        "yunlong_w23"
+      ],
+      "per_window": {
+        "yunlong_w04": {
+          "iou": 0.081,
+          "precision": 0.0895,
+          "recall": 0.4595,
+          "f1": 0.1498
+        },
+        "yunlong_w11": {
+          "iou": 0.3819,
+          "precision": 0.9235,
+          "recall": 0.3943,
+          "f1": 0.5527
+        },
+        "yunlong_w18": {
+          "iou": 0.1225,
+          "precision": 0.2336,
+          "recall": 0.2049,
+          "f1": 0.2183
+        },
+        "yunlong_w24": {
+          "iou": 0.3602,
+          "precision": 0.5089,
+          "recall": 0.5521,
+          "f1": 0.5296
+        }
+      }
+    }
+  ]
+}

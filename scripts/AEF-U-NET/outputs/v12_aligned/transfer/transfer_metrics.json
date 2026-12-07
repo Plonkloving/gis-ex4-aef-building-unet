@@ -1,0 +1,70 @@
+{
+  "run": "v12_aligned",
+  "source_domain": "wuhua",
+  "target_domain": "yunlong",
+  "threshold": 0.5,
+  "strict_zero_shot": true,
+  "inference": {
+    "patch": 32,
+    "core": 32,
+    "stride": 4,
+    "fusion": "mean_probability",
+    "input": "xjfj00v47wpupxe7y-0000000000-0000000000.vrt",
+    "source_protocol_matched": true
+  },
+  "model": {
+    "epoch": 22,
+    "wuhua_val_iou": 0.30560271646859083,
+    "model_kwargs": {
+      "in_channels": 64,
+      "n_classes": 2,
+      "proj_channels": 32,
+      "base_channels": 64,
+      "input_dropout": 0.15,
+      "block_dropout": 0.25,
+      "depth": 3
+    },
+    "n_params": 4301122
+  },
+  "norm_stats": {
+    "source": "outputs/<run>/norm_stats.json (frozen from wuhua)",
+    "n_valid_pixels": 84672,
+    "mean_avg": -0.030594,
+    "std_avg": 0.068533
+  },
+  "n_windows": 24,
+  "n_skipped": 0,
+  "evaluation_scope": "labeled windows inside Yunlong boundary by pixel center",
+  "n_valid_pixels": 24242,
+  "outside_district_pixels": 302,
+  "confusion": {
+    "tp": 417,
+    "fp": 359,
+    "fn": 2658,
+    "tn": 20808
+  },
+  "metrics": {
+    "iou": 0.1214,
+    "precision": 0.5374,
+    "recall": 0.1356,
+    "f1": 0.2166,
+    "oa": 0.8755
+  },
+  "delta_iou": 0.1842,
+  "whole_window_diagnostic": {
+    "n_valid_pixels": 24544,
+    "confusion": {
+      "tp": 417,
+      "fp": 359,
+      "fn": 2724,
+      "tn": 21044
+    },
+    "metrics": {
+      "iou": 0.1191,
+      "precision": 0.5374,
+      "recall": 0.1328,
+      "f1": 0.2129,
+      "oa": 0.8744
+    }
+  }
+}

@@ -30,7 +30,7 @@ class COCOSegmentation(Dataset):
         self.coco = COCO(ann_file)
         self.coco_mask = mask
         if os.path.exists(ids_file):
-            self.ids = torch.load(ids_file)
+            self.ids = torch.load(ids_file, weights_only=True)
         else:
             ids = list(self.coco.imgs.keys())
             self.ids = self._preprocess(ids, ids_file)

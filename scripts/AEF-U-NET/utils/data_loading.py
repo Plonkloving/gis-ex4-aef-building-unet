@@ -51,7 +51,7 @@ class BasicDataset(Dataset):
         if ext in ['.npz', '.npy']:
             return Image.fromarray(np.load(filename))
         elif ext in ['.pt', '.pth']:
-            return Image.fromarray(torch.load(filename).numpy())
+            return Image.fromarray(torch.load(filename, weights_only=True).numpy())
         else:
             return Image.open(filename)
 

@@ -66,7 +66,7 @@ def load_data(cfg, device=None):
     p = a.get("aligned_data")
     if not p or not os.path.isfile(p):
         raise SystemExit("config 里没有有效 aligned_data 路径")
-    d = np.load(p, allow_pickle=True)
+    d = np.load(p, allow_pickle=False)
     st = os.path.join(os.path.dirname(p), "norm_stats.json")
     if not os.path.isfile(st):
         st = r"E:\GIS理论方法作业\EX4\data\dataset\aef\norm_stats.json"

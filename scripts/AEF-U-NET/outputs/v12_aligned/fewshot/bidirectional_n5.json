@@ -1,0 +1,50 @@
+{
+  "source_run": "v12_aligned",
+  "source_domain": "wuhua",
+  "target_domain": "yunlong",
+  "threshold": 0.5,
+  "finetune": {
+    "epochs": 25,
+    "lr": 3e-05,
+    "repeats": 1,
+    "frozen": "input_proj + inc + down1..down4",
+    "trainable": "up1..up4 + outc"
+  },
+  "wuhua_eval": {
+    "blocks": [
+      4,
+      30,
+      34
+    ],
+    "protocol": "argmax(threshold 0.5), all valid px"
+  },
+  "yunlong_eval": {
+    "windows": [
+      "yunlong_w04",
+      "yunlong_w11",
+      "yunlong_w18",
+      "yunlong_w24"
+    ],
+    "protocol": "center patch per window"
+  },
+  "baseline": {
+    "wuhua_iou": 0.3056,
+    "yunlong_iou": 0.2813,
+    "delta_iou": 0.0243
+  },
+  "runs": [
+    {
+      "n_windows": 5,
+      "n_patches": 245,
+      "building_ratio": 0.2083,
+      "wuhua_iou": 0.3709,
+      "yunlong_iou": 0.3457,
+      "delta_iou": 0.0252,
+      "wuhua_drop": -0.0653,
+      "yunlong_gain": 0.0644,
+      "repeats": 1,
+      "std_wuhua": 0.0,
+      "std_yunlong": 0.0
+    }
+  ]
+}

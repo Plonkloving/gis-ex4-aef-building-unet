@@ -215,7 +215,7 @@ def load_arrays(domain: str = "wuhua"):
     if not stats.exists():
         raise SystemExit(f"缺少 {stats}")
 
-    d = np.load(npz, allow_pickle=True)
+    d = np.load(npz, allow_pickle=False)
     s = json.loads(stats.read_text(encoding="utf-8"))
     mean = np.array(s["mean"], dtype=np.float32)
     std = np.array(s["std"], dtype=np.float32)
@@ -339,12 +339,57 @@ def split_by_block(block: np.ndarray, val_fraction: float = 0.2,
     return train_idx, val_idx, sorted(val_set)
 
 
+def blocks_from_window_ids(ids, block, wanted):
+    """
+    按窗 ID 反查块号。
+
+    合并数据集里云龙的块号带偏移，直接传数字不直观。
+    用窗 ID 指定验证窗，由本函数解析成实际块号。
+
+    匹配规则（依次尝试，命中即止）：
+      1. 完全相等
+      2. 子串包含（"w19" 可命中 "wuhua_w19"）
+      3. 去掉域名前缀后再比（"yunlong:w10" 与 "yunlong_w10" 视为同一个）
+
+    返回 (块号列表, 未命中的 ID 列表)。
+    """
+    ids = np.asarray(ids).astype(str)
+    block = np.asarray(block)
+
+    def norm(s):
+        # 统一分隔符并去掉重复的域名段：wuhua:wuhua_w19 -> wuhua_w19
+        s = str(s).replace(":", "_")
+        parts = s.split("_")
+        if len(parts) >= 3 and parts[0] == parts[1]:
+            s = "_".join(parts[1:])
+        return s
+
+    norm_ids = np.array([norm(x) for x in ids])
+    found, missing = set(), []
+
+    for w in wanted:
+        wn = norm(w)
+        hit = np.flatnonzero(ids == str(w))
+        if hit.size == 0:
+            hit = np.flatnonzero(norm_ids == wn)
+        if hit.size == 0:
+            hit = np.flatnonzero(np.char.find(ids, str(w)) >= 0)
+        if hit.size == 0:
+            hit = np.flatnonzero(np.char.find(norm_ids, wn) >= 0)
+        if hit.size == 0:
+            missing.append(w)
+            continue
+        found.update(np.unique(block[hit]).tolist())
+
+    return sorted(found), missing
+
+
 def build_loaders(domain: str = "wuhua", batch_size: int = 8,
                   val_fraction: float = 0.2, num_workers: int = 0,
                   seed: int = 42, augment: bool = True,
                   stratified: bool = True, crop_size: int | None = 32,
                   zero_ignore_input: bool = True, aligned_data=None,
-                  fixed_val_blocks=None):
+                  fixed_val_blocks=None, val_window_ids=None):
     """
     返回 (train_loader, val_loader, n_classes, info)。
 
@@ -368,6 +413,16 @@ def build_loaders(domain: str = "wuhua", batch_size: int = 8,
     if feat.shape[1:3] != label.shape[1:3]:
         raise SystemExit(
             f"特征与标签空间尺寸不匹配：{feat.shape[1:3]} vs {label.shape[1:3]}")
+
+    # 用窗 ID 指定验证窗时，先解析成块号（合并数据集里块号带偏移）
+    if val_window_ids:
+        resolved, missing = blocks_from_window_ids(ids, block, val_window_ids)
+        if missing:
+            raise ValueError("以下窗 ID 在数据集中未找到：" + str(missing))
+        if not resolved:
+            raise ValueError("未能从窗 ID 解析出任何块号")
+        fixed_val_blocks = resolved
+        log(f"      按窗 ID 解析出验证块 {resolved}")
 
     if fixed_val_blocks is not None:
         val_blocks = sorted(set(fixed_val_blocks))
@@ -449,12 +504,24 @@ def build_loaders(domain: str = "wuhua", batch_size: int = 8,
 
 
 if __name__ == "__main__":
+    # 自检：直接调用 build_loaders 验证数据链路，不依赖命令行参数。
+    # 若要对齐数据集做自检，可传入 --aligned-data 路径。
+    import argparse as _ap
+
+    _p = _ap.ArgumentParser(description="AEF 数据集自检")
+    _p.add_argument("--aligned-data", default=None,
+                    help="对齐 NPZ 路径；省略则用默认数据集")
+    _p.add_argument("--val-blocks", type=int, nargs="+", default=None)
+    _p.add_argument("--domain", default="wuhua")
+    _a = _p.parse_args()
+
     train_loader, val_loader, nclass, info = build_loaders(
-        domain=args.domain, batch_size=args.batch_size,
-        num_workers=args.workers, seed=args.seed,
-        augment=not args.no_augment,
-        stratified=not args.no_stratified)
-    b = next(iter(tr))
+        domain=_a.domain, batch_size=4,
+        augment=True, stratified=True,
+        aligned_data=_a.aligned_data,
+        fixed_val_blocks=_a.val_blocks)
+
+    b = next(iter(train_loader))
     print()
     print("image", tuple(b["image"].shape), b["image"].dtype)
     print("label", tuple(b["label"].shape), b["label"].dtype)

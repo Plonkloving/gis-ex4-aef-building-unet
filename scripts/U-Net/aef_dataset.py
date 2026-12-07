@@ -96,7 +96,7 @@ def load_arrays(domain: str = "wuhua"):
     if not stats.exists():
         raise SystemExit(f"缺少 {stats}")
 
-    d = np.load(npz, allow_pickle=True)
+    d = np.load(npz, allow_pickle=False)
     s = json.loads(stats.read_text(encoding="utf-8"))
     mean = np.array(s["mean"], dtype=np.float32)
     std = np.array(s["std"], dtype=np.float32)

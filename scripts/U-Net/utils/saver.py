@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import shutil
 import torch
 from collections import OrderedDict
@@ -8,6 +9,14 @@ class Saver(object):
 
     def __init__(self, args):
         self.args = args
+        # dataset / checkname 来自命令行，直接拼进路径会让含分隔符或
+        # 上级目录片段的取值把文件写到 run/ 之外。这里校验其不含路径片段。
+        for value in (args.dataset, args.checkname):
+            name = str(value)
+            if (os.sep in name or (os.altsep and os.altsep in name)
+                    or name.startswith('.')):
+                raise SystemExit('数据集名/运行名不可含路径片段：' + name)
+
         self.directory = os.path.join('run', args.dataset, args.checkname)
         self.runs = sorted(glob.glob(os.path.join(self.directory, 'experiment_*')))
         run_id = int(self.runs[-1].split('_')[-1]) + 1 if self.runs else 0
@@ -18,13 +27,13 @@ class Saver(object):
 
     def save_checkpoint(self, state, is_best, filename='checkpoint.pth.tar'):
         """Saves checkpoint to disk"""
-        filename = os.path.join(self.experiment_dir, filename)
+        exp_dir = Path(self.experiment_dir)
         #将 epoch,state_dict,optimizer,best_pred 保存到.pth.tar
-        torch.save(state, filename)
+        torch.save(state, exp_dir / filename)
         if is_best:
             best_pred = state['best_pred']
-            with open(os.path.join(self.experiment_dir, 'best_pred.txt'), 'w') as f:
-                f.write(str(best_pred))
+            (exp_dir / 'best_pred.txt').write_text(str(best_pred),
+                                                   encoding='utf-8')
             if self.runs:
                 previous_miou = [0.0]
                 for run in self.runs:
@@ -39,13 +48,13 @@ class Saver(object):
                 max_miou = max(previous_miou)
                 if best_pred > max_miou:
                     #复制文件（源文件，目标文件）
-                    shutil.copyfile(filename, os.path.join(self.directory, 'model_best.pth.tar'))
+                    shutil.copyfile(exp_dir / filename,
+                                    Path(self.directory) / 'model_best.pth.tar')
             else:
-                shutil.copyfile(filename, os.path.join(self.directory, 'model_best.pth.tar'))
+                shutil.copyfile(exp_dir / filename,
+                                Path(self.directory) / 'model_best.pth.tar')
 
     def save_experiment_config(self):
-        logfile = os.path.join(self.experiment_dir, 'parameters.txt')
-        log_file = open(logfile, 'w')
         p = OrderedDict()
         p['datset'] = self.args.dataset
         p['lr'] = self.args.lr

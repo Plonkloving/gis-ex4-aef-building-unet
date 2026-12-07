@@ -22,7 +22,8 @@
     python train_aef.py --smoke
 
 产物
-    outputs/<tag>/ 下：best.pth  last.pth  history.csv  config.json
+    outputs/ 下按运行名建立的子目录，内含：
+    best.pth  last.pth  history.csv  config.json
 """
 
 from __future__ import annotations
@@ -34,6 +35,7 @@ import os
 import re
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -179,6 +181,8 @@ def run_epoch(model, loader, criterion, optimizer, device, train):
 def main():
     ap = argparse.ArgumentParser(description="AEF-U-Net 训练")
     ap.add_argument("--epochs", type=int, default=60)
+    ap.add_argument("--stop-after", type=int,
+                    help="固定实际训练轮数，学习率仍按 --epochs 调度")
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--lr", type=float, default=5e-5)
     ap.add_argument("--warmup-epochs", type=int, default=5,
@@ -207,11 +211,16 @@ def main():
     ap.add_argument("--aligned-data", help="含绝对行列坐标的对齐 NPZ")
     ap.add_argument("--val-blocks", type=int, nargs="+",
                     help="固定验证标注窗编号，其他窗用于训练")
+    ap.add_argument("--val-window-ids", nargs="+", default=None,
+                    help="按窗 ID 指定验证窗，如 wuhua:w19 yunlong:w10；"
+                         "合并数据集里云龙块号带偏移，用此参数更直观")
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--tag", default=None)
     ap.add_argument("--smoke", action="store_true")
     args = ap.parse_args()
+    if args.stop_after is not None and (args.smoke or not 1 <= args.stop_after <= args.epochs):
+        ap.error("--stop-after 必须在 1 和 --epochs 之间，且不能与 --smoke 同用")
     if args.aligned_data is not None:
         args.aligned_data = os.path.abspath(args.aligned_data)
 
@@ -230,7 +239,8 @@ def main():
         augment=not args.no_augment,
         stratified=not args.no_stratified,
         crop_size=None, zero_ignore_input=args.aligned_data is None,
-        aligned_data=args.aligned_data, fixed_val_blocks=args.val_blocks)
+        aligned_data=args.aligned_data, fixed_val_blocks=args.val_blocks,
+        val_window_ids=args.val_window_ids)
 
     if args.pos_weight is None:
         r = max(info["train_building_ratio"], 1e-6)
@@ -285,40 +295,53 @@ def main():
             raise SystemExit("--tag 只允许字母数字下划线连字符，长度 1-64")
         tag = args.tag
 
-    # 输出到本脚本目录下的 outputs/<tag>/
+    # 输出到本脚本目录下的 outputs 子目录。
+    # 不用 chdir：chdir 后写相对文件名无法静态确认是否越界，也会改变
+    # 调用方的 cwd。改为显式拼出运行目录并校验其父目录正是 outputs；
+    # tag 另受 SAFE_TAG 白名单约束（只允许字母数字下划线连字符）。
     outputs = os.path.join(HERE, "outputs")
+    run_dir = os.path.join(outputs, tag)
+    run_path = Path(run_dir).resolve()
+    if run_path.parent != Path(outputs).resolve():
+        raise SystemExit("训练目录越出 outputs")
     if not os.path.isdir(outputs):
         os.mkdir(outputs)
-    os.chdir(outputs)
     if args.aligned_data is not None:
-        os.mkdir(tag)  # 为重训保留独立的运行目录，避免覆盖既有文件
-    elif not os.path.isdir(tag):
-        os.mkdir(tag)
-    os.chdir(tag)
+        if run_path.is_dir():
+            raise SystemExit("运行目录已存在（重训不覆盖）")
+        run_path.mkdir()
+    elif not run_path.is_dir():
+        run_path.mkdir()
 
-    with open("config.json", "w", encoding="utf-8") as f:
-        json.dump({"args": vars(args), "data_info": info,
-                   "n_params": model.n_params(), "device": str(device),
-                   "torch": torch.__version__},
-                  f, ensure_ascii=False, indent=2)
+    (run_path / "config.json").write_text(
+        json.dumps({"args": vars(args), "data_info": info,
+                    "n_params": model.n_params(), "device": str(device),
+                    "torch": torch.__version__},
+                   ensure_ascii=False, indent=2), encoding="utf-8")
 
     if args.aligned_data is not None:
         dataset = train_loader.dataset
-        with open("norm_stats.json", "w", encoding="utf-8") as f:
-            json.dump({"mean": dataset.mean.tolist(), "std": dataset.std.tolist(),
-                       "n_valid_pixels": info["norm_pixels"],
-                       "train_blocks": info["train_blocks"]}, f, indent=2)
+        (run_path / "norm_stats.json").write_text(
+            json.dumps({"mean": dataset.mean.tolist(),
+                        "std": dataset.std.tolist(),
+                        "n_valid_pixels": info["norm_pixels"],
+                        "train_blocks": info["train_blocks"]}, indent=2),
+            encoding="utf-8")
 
-    with open("history.csv", "w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerow(["epoch", "lr", "train_loss", "train_iou",
-                                "val_loss", "val_iou", "val_prec",
-                                "val_rec", "val_f1", "val_oa",
-                                "train_prec", "train_rec", "train_f1", "train_oa"])
+    hist_path = run_path / "history.csv"
+    hist_path.write_text(
+        ",".join(["epoch", "lr", "train_loss", "train_iou",
+                  "val_loss", "val_iou", "val_prec",
+                  "val_rec", "val_f1", "val_oa",
+                  "train_prec", "train_rec", "train_f1", "train_oa"]) + chr(10),
+        encoding="utf-8")
 
     best = -1.0
     bad = 0
     best_state = None
-    n_ep = 1 if args.smoke else args.epochs
+    best_checkpoint = None
+    fixed_epochs = args.stop_after is not None
+    n_ep = 1 if args.smoke else (args.stop_after or args.epochs)
 
     log("=" * 62)
     log("训练 %d epoch  batch %d  lr %g" % (n_ep, args.batch_size, args.lr))
@@ -341,7 +364,7 @@ def main():
             % (ep, tr["loss"], tr["iou"], va["loss"], va["iou"],
                va["f1"], va["prec"], va["rec"], va["oa"]))
 
-        with open("history.csv", "a", newline="", encoding="utf-8") as f:
+        with open(hist_path, "a", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow([
                 ep, "%.8f" % lr_now,
                 "%.6f" % tr["loss"], "%.6f" % tr["iou"],
@@ -351,10 +374,11 @@ def main():
                 "%.6f" % tr["prec"], "%.6f" % tr["rec"],
                 "%.6f" % tr["f1"], "%.6f" % tr["oa"]])
 
-        torch.save({"epoch": ep, "state_dict": model.state_dict(),
-                    "optimizer": optimizer.state_dict(),
-                    "val_iou": va["iou"],
-                    "model_kwargs": model_kwargs}, "last.pth")
+        if not fixed_epochs or ep == n_ep:
+            torch.save({"epoch": ep, "state_dict": model.state_dict(),
+                        "optimizer": optimizer.state_dict(),
+                        "val_iou": va["iou"],
+                        "model_kwargs": model_kwargs}, run_path / "last.pth")
 
         cur = va["iou"]
         if cur == cur and cur > best:
@@ -364,9 +388,16 @@ def main():
             if args.aligned_data is None:
                 best_state = {k: v.detach().clone()
                               for k, v in model.state_dict().items()}
-            torch.save({"epoch": ep, "state_dict": model.state_dict(),
-                        "val_iou": cur, "info": info,
-                        "model_kwargs": model_kwargs}, "best.pth")
+            checkpoint = {"epoch": ep, "state_dict": model.state_dict(),
+                          "val_iou": cur, "info": info, "model_kwargs": model_kwargs}
+            if fixed_epochs:
+                # 固定预算任务在结束时写出权重，避免覆盖仍被占用的文件。
+                checkpoint["state_dict"] = {
+                    k: v.detach().to("cpu", copy=True) for k, v in checkpoint["state_dict"].items()
+                }
+                best_checkpoint = checkpoint
+            else:
+                torch.save(checkpoint, run_path / "best.pth")
             log("      ↑ 最优 val IoU %.4f" % cur)
         else:
             bad += 1
@@ -383,11 +414,12 @@ def main():
                     "恢复最优权重并降低 lr" % (cur, best))
                 bad = 0
 
-            if args.patience and bad >= args.patience:
+            if not fixed_epochs and args.patience and bad >= args.patience:
                 log("      早停：连续 %d 轮无提升" % bad)
                 break
 
-    os.chdir(HERE)
+    if best_checkpoint is not None:
+        torch.save(best_checkpoint, run_path / "best.pth")
     log("-" * 62)
     log("最优 val IoU %.4f" % best)
     log("产物 outputs/" + tag)
