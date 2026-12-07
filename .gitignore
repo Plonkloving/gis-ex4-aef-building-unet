@@ -69,6 +69,13 @@ data/label/*_g[1-4].png
 data/label/*_detail.png
 data/label/*_align_check.png
 
+# ---------- 第四轮：抽样验证 ----------
+# 判读切片与瓦片缓存都是 Esri World Imagery 副本（52 MB + 72 MB），
+# 与 data/esri/ 同受服务条款约束，不公开发布。
+# 点清单、判读答案、指标与报告入库，可据此复现全部结论。
+scripts/AEF-U-NET/outputs/*/verify/chips/
+scripts/AEF-U-NET/outputs/*/verify/_tilecache/
+
 # 分块推理的条带缓存与概率图（打包在 release zip 中）
 scripts/AEF-U-NET/outputs/*/map/_tiles/
 scripts/AEF-U-NET/outputs/*/map/*_prob.tif

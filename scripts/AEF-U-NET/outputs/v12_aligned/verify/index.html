@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>云龙区制图抽样验证</title>
+<style>
+  :root { --bg:#1b1d22; --fg:#e8e8e8; --dim:#8b8f98;
+          --yes:#2e9e5b; --no:#7a7f88; --unk:#c9962b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+  header { padding:10px 18px; border-bottom:1px solid #333;
+           display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .stat { font-size:13px; color:var(--dim); }
+  .stat b { color:var(--fg); font-size:16px; }
+  #bar { flex:1 1 200px; height:8px; background:#2a2d34; border-radius:4px;
+         overflow:hidden; }
+  #barfill { height:100%; width:0%; background:#4a90d9; }
+  main { display:flex; flex-direction:column; align-items:center;
+         padding:14px; gap:12px; }
+  #chip { max-width: min(76vh, 90vw); max-height: 76vh; display:block;
+          border-radius:4px; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+  button { font-size:17px; padding:12px 26px; border-radius:8px;
+           border:2px solid #3a3e46; background:#252830; color:var(--fg);
+           cursor:pointer; }
+  button:hover { border-color:#6a7080; }
+  button.yes { border-color:var(--yes); }
+  button.no  { border-color:var(--no); }
+  button.unk { border-color:var(--unk); }
+  .hint { font-size:12px; color:var(--dim); }
+  #note { width:min(560px,90vw); padding:7px 10px; border-radius:6px;
+          border:1px solid #3a3e46; background:#21242b; color:var(--fg);
+          font-size:13px; }
+  #progress { display:grid; grid-template-columns:repeat(60,1fr); gap:2px;
+              width:min(760px,94vw); }
+  #progress div { aspect-ratio:1; background:#2a2d34; border-radius:1px; }
+  #progress div.y { background:var(--yes); }
+  #progress div.n { background:#4a4e57; }
+  #progress div.u { background:var(--unk); }
+  #progress div.cur { outline:2px solid #fff; }
+  #reveal { display:none; font-size:13px; color:var(--dim); }
+  #reveal.on { display:block; }
+  #done { display:none; padding:36px; text-align:center; }
+  #done.on { display:block; }
+</style>
+</head>
+<body>
+<header>
+  <span class="stat">第 <b id="cur">1</b> / <b id="total">600</b></span>
+  <span class="stat">已判 <b id="done_n">0</b></span>
+  <span class="stat">用时 <b id="elapsed">0:00</b></span>
+  <div id="bar"><div id="barfill"></div></div>
+  <button id="export" style="font-size:13px;padding:6px 14px">导出答案</button>
+</header>
+
+<main>
+  <img id="chip" alt="">
+  <div class="btns">
+    <button class="yes" data-k="1">1 · 建筑</button>
+    <button class="no"  data-k="0">0 · 非建筑</button>
+    <button class="unk" data-k="2">2 · 无法判读</button>
+    <button id="prev" style="font-size:13px;padding:8px 16px">← 上一题</button>
+    <button id="toggle" style="font-size:13px;padding:8px 16px">显示预测</button>
+  </div>
+  <div id="reveal"></div>
+  <input id="note" placeholder="备注（可选）：如「2025 新建」「影像有云」  按 n 聚焦，回车回主区">
+  <div class="hint">键位：1 建筑 · 0 非建筑 · 2 无法判读 · ← 上一题 · n 备注</div>
+  <div id="progress"></div>
+</main>
+
+<div id="done">
+  <h2>已判完</h2>
+  <p class="hint">点右上角「导出答案」下载 CSV，然后运行 eval_verify.py。</p>
+</div>
+
+<script>
+const DATA = [{"id": "p0001", "pred": 0, "prob": 0.0003}, {"id": "p0002", "pred": 0, "prob": 0.0}, {"id": "p0003", "pred": 0, "prob": 0.0}, {"id": "p0004", "pred": 0, "prob": 0.0829}, {"id": "p0005", "pred": 0, "prob": 0.4446}, {"id": "p0006", "pred": 0, "prob": 0.0}, {"id": "p0007", "pred": 0, "prob": 0.1447}, {"id": "p0008", "pred": 0, "prob": 0.174}, {"id": "p0009", "pred": 1, "prob": 0.7734}, {"id": "p0010", "pred": 0, "prob": 0.0006}, {"id": "p0011", "pred": 0, "prob": 0.0}, {"id": "p0012", "pred": 0, "prob": 0.0}, {"id": "p0013", "pred": 0, "prob": 0.0}, {"id": "p0014", "pred": 0, "prob": 0.0}, {"id": "p0015", "pred": 0, "prob": 0.0}, {"id": "p0016", "pred": 0, "prob": 0.0132}, {"id": "p0017", "pred": 1, "prob": 0.6992}, {"id": "p0018", "pred": 0, "prob": 0.0}, {"id": "p0019", "pred": 0, "prob": 0.0}, {"id": "p0020", "pred": 0, "prob": 0.0253}, {"id": "p0021", "pred": 0, "prob": 0.0}, {"id": "p0022", "pred": 0, "prob": 0.0}, {"id": "p0023", "pred": 0, "prob": 0.0}, {"id": "p0024", "pred": 0, "prob": 0.0009}, {"id": "p0025", "pred": 0, "prob": 0.0}, {"id": "p0026", "pred": 0, "prob": 0.0}, {"id": "p0027", "pred": 1, "prob": 0.7422}, {"id": "p0028", "pred": 0, "prob": 0.0}, {"id": "p0029", "pred": 0, "prob": 0.0}, {"id": "p0030", "pred": 0, "prob": 0.0}, {"id": "p0031", "pred": 0, "prob": 0.0}, {"id": "p0032", "pred": 0, "prob": 0.0}, {"id": "p0033", "pred": 0, "prob": 0.0002}, {"id": "p0034", "pred": 0, "prob": 0.0659}, {"id": "p0035", "pred": 0, "prob": 0.0033}, {"id": "p0036", "pred": 0, "prob": 0.0091}, {"id": "p0037", "pred": 0, "prob": 0.1263}, {"id": "p0038", "pred": 0, "prob": 0.0944}, {"id": "p0039", "pred": 0, "prob": 0.0678}, {"id": "p0040", "pred": 0, "prob": 0.0242}, {"id": "p0041", "pred": 0, "prob": 0.0}, {"id": "p0042", "pred": 0, "prob": 0.0725}, {"id": "p0043", "pred": 1, "prob": 0.8198}, {"id": "p0044", "pred": 0, "prob": 0.0211}, {"id": "p0045", "pred": 0, "prob": 0.0075}, {"id": "p0046", "pred": 1, "prob": 0.9209}, {"id": "p0047", "pred": 0, "prob": 0.1628}, {"id": "p0048", "pred": 0, "prob": 0.0}, {"id": "p0049", "pred": 0, "prob": 0.182}, {"id": "p0050", "pred": 1, "prob": 0.8467}, {"id": "p0051", "pred": 0, "prob": 0.0003}, {"id": "p0052", "pred": 0, "prob": 0.3484}, {"id": "p0053", "pred": 0, "prob": 0.4368}, {"id": "p0054", "pred": 0, "prob": 0.0011}, {"id": "p0055", "pred": 0, "prob": 0.0004}, {"id": "p0056", "pred": 0, "prob": 0.0}, {"id": "p0057", "pred": 0, "prob": 0.103}, {"id": "p0058", "pred": 0, "prob": 0.0}, {"id": "p0059", "pred": 0, "prob": 0.0001}, {"id": "p0060", "pred": 0, "prob": 0.0002}, {"id": "p0061", "pred": 0, "prob": 0.3445}, {"id": "p0062", "pred": 0, "prob": 0.0}, {"id": "p0063", "pred": 0, "prob": 0.0}, {"id": "p0064", "pred": 1, "prob": 0.6416}, {"id": "p0065", "pred": 0, "prob": 0.0005}, {"id": "p0066", "pred": 0, "prob": 0.001}, {"id": "p0067", "pred": 0, "prob": 0.0195}, {"id": "p0068", "pred": 0, "prob": 0.0002}, {"id": "p0069", "pred": 0, "prob": 0.2844}, {"id": "p0070", "pred": 0, "prob": 0.2295}, {"id": "p0071", "pred": 0, "prob": 0.4126}, {"id": "p0072", "pred": 1, "prob": 0.563}, {"id": "p0073", "pred": 0, "prob": 0.0413}, {"id": "p0074", "pred": 0, "prob": 0.0011}, {"id": "p0075", "pred": 1, "prob": 0.5137}, {"id": "p0076", "pred": 0, "prob": 0.2469}, {"id": "p0077", "pred": 1, "prob": 0.7651}, {"id": "p0078", "pred": 0, "prob": 0.0003}, {"id": "p0079", "pred": 0, "prob": 0.0009}, {"id": "p0080", "pred": 0, "prob": 0.0}, {"id": "p0081", "pred": 0, "prob": 0.0}, {"id": "p0082", "pred": 0, "prob": 0.0469}, {"id": "p0083", "pred": 0, "prob": 0.0055}, {"id": "p0084", "pred": 0, "prob": 0.0035}, {"id": "p0085", "pred": 0, "prob": 0.0}, {"id": "p0086", "pred": 1, "prob": 0.604}, {"id": "p0087", "pred": 0, "prob": 0.0234}, {"id": "p0088", "pred": 1, "prob": 0.7383}, {"id": "p0089", "pred": 0, "prob": 0.0087}, {"id": "p0090", "pred": 0, "prob": 0.0001}, {"id": "p0091", "pred": 0, "prob": 0.0005}, {"id": "p0092", "pred": 0, "prob": 0.1225}, {"id": "p0093", "pred": 0, "prob": 0.0}, {"id": "p0094", "pred": 0, "prob": 0.0359}, {"id": "p0095", "pred": 0, "prob": 0.0003}, {"id": "p0096", "pred": 0, "prob": 0.025}, {"id": "p0097", "pred": 0, "prob": 0.0}, {"id": "p0098", "pred": 0, "prob": 0.1338}, {"id": "p0099", "pred": 0, "prob": 0.4182}, {"id": "p0100", "pred": 0, "prob": 0.0018}, {"id": "p0101", "pred": 1, "prob": 0.6055}, {"id": "p0102", "pred": 0, "prob": 0.0007}, {"id": "p0103", "pred": 0, "prob": 0.2749}, {"id": "p0104", "pred": 0, "prob": 0.0}, {"id": "p0105", "pred": 0, "prob": 0.0}, {"id": "p0106", "pred": 0, "prob": 0.0137}, {"id": "p0107", "pred": 0, "prob": 0.0}, {"id": "p0108", "pred": 1, "prob": 0.5322}, {"id": "p0109", "pred": 0, "prob": 0.0}, {"id": "p0110", "pred": 0, "prob": 0.0003}, {"id": "p0111", "pred": 0, "prob": 0.0001}, {"id": "p0112", "pred": 0, "prob": 0.4666}, {"id": "p0113", "pred": 0, "prob": 0.1072}, {"id": "p0114", "pred": 0, "prob": 0.022}, {"id": "p0115", "pred": 0, "prob": 0.0018}, {"id": "p0116", "pred": 1, "prob": 0.7368}, {"id": "p0117", "pred": 1, "prob": 0.9155}, {"id": "p0118", "pred": 0, "prob": 0.0}, {"id": "p0119", "pred": 0, "prob": 0.3313}, {"id": "p0120", "pred": 1, "prob": 0.5957}, {"id": "p0121", "pred": 0, "prob": 0.0}, {"id": "p0122", "pred": 1, "prob": 0.6963}, {"id": "p0123", "pred": 0, "prob": 0.0}, {"id": "p0124", "pred": 0, "prob": 0.0003}, {"id": "p0125", "pred": 0, "prob": 0.0917}, {"id": "p0126", "pred": 0, "prob": 0.0128}, {"id": "p0127", "pred": 0, "prob": 0.0}, {"id": "p0128", "pred": 0, "prob": 0.0274}, {"id": "p0129", "pred": 0, "prob": 0.0}, {"id": "p0130", "pred": 0, "prob": 0.0}, {"id": "p0131", "pred": 1, "prob": 0.6733}, {"id": "p0132", "pred": 0, "prob": 0.0}, {"id": "p0133", "pred": 1, "prob": 0.9136}, {"id": "p0134", "pred": 0, "prob": 0.0}, {"id": "p0135", "pred": 1, "prob": 0.874}, {"id": "p0136", "pred": 0, "prob": 0.0044}, {"id": "p0137", "pred": 0, "prob": 0.0}, {"id": "p0138", "pred": 0, "prob": 0.0}, {"id": "p0139", "pred": 0, "prob": 0.0134}, {"id": "p0140", "pred": 0, "prob": 0.4551}, {"id": "p0141", "pred": 0, "prob": 0.1011}, {"id": "p0142", "pred": 0, "prob": 0.0}, {"id": "p0143", "pred": 1, "prob": 0.8555}, {"id": "p0144", "pred": 0, "prob": 0.0009}, {"id": "p0145", "pred": 0, "prob": 0.0}, {"id": "p0146", "pred": 0, "prob": 0.0005}, {"id": "p0147", "pred": 1, "prob": 0.895}, {"id": "p0148", "pred": 1, "prob": 0.9219}, {"id": "p0149", "pred": 0, "prob": 0.0}, {"id": "p0150", "pred": 1, "prob": 0.8804}, {"id": "p0151", "pred": 0, "prob": 0.0}, {"id": "p0152", "pred": 0, "prob": 0.2329}, {"id": "p0153", "pred": 0, "prob": 0.0}, {"id": "p0154", "pred": 1, "prob": 0.5645}, {"id": "p0155", "pred": 0, "prob": 0.0}, {"id": "p0156", "pred": 1, "prob": 0.8975}, {"id": "p0157", "pred": 0, "prob": 0.0007}, {"id": "p0158", "pred": 0, "prob": 0.0}, {"id": "p0159", "pred": 1, "prob": 0.7349}, {"id": "p0160", "pred": 0, "prob": 0.0}, {"id": "p0161", "pred": 0, "prob": 0.0}, {"id": "p0162", "pred": 0, "prob": 0.0}, {"id": "p0163", "pred": 0, "prob": 0.0}, {"id": "p0164", "pred": 0, "prob": 0.0}, {"id": "p0165", "pred": 0, "prob": 0.0}, {"id": "p0166", "pred": 0, "prob": 0.0069}, {"id": "p0167", "pred": 0, "prob": 0.0}, {"id": "p0168", "pred": 0, "prob": 0.2661}, {"id": "p0169", "pred": 1, "prob": 0.9258}, {"id": "p0170", "pred": 0, "prob": 0.0001}, {"id": "p0171", "pred": 0, "prob": 0.0731}, {"id": "p0172", "pred": 0, "prob": 0.1465}, {"id": "p0173", "pred": 0, "prob": 0.4844}, {"id": "p0174", "pred": 0, "prob": 0.0011}, {"id": "p0175", "pred": 0, "prob": 0.0007}, {"id": "p0176", "pred": 0, "prob": 0.4502}, {"id": "p0177", "pred": 1, "prob": 0.5034}, {"id": "p0178", "pred": 1, "prob": 0.5718}, {"id": "p0179", "pred": 0, "prob": 0.0}, {"id": "p0180", "pred": 0, "prob": 0.0}, {"id": "p0181", "pred": 0, "prob": 0.2097}, {"id": "p0182", "pred": 0, "prob": 0.0003}, {"id": "p0183", "pred": 1, "prob": 0.6841}, {"id": "p0184", "pred": 0, "prob": 0.0006}, {"id": "p0185", "pred": 0, "prob": 0.0}, {"id": "p0186", "pred": 0, "prob": 0.0121}, {"id": "p0187", "pred": 0, "prob": 0.0001}, {"id": "p0188", "pred": 1, "prob": 0.8105}, {"id": "p0189", "pred": 0, "prob": 0.0}, {"id": "p0190", "pred": 0, "prob": 0.0004}, {"id": "p0191", "pred": 0, "prob": 0.0}, {"id": "p0192", "pred": 0, "prob": 0.0}, {"id": "p0193", "pred": 0, "prob": 0.0}, {"id": "p0194", "pred": 0, "prob": 0.0}, {"id": "p0195", "pred": 0, "prob": 0.0}, {"id": "p0196", "pred": 1, "prob": 0.562}, {"id": "p0197", "pred": 0, "prob": 0.0108}, {"id": "p0198", "pred": 0, "prob": 0.0}, {"id": "p0199", "pred": 0, "prob": 0.0}, {"id": "p0200", "pred": 0, "prob": 0.0}, {"id": "p0201", "pred": 0, "prob": 0.0003}, {"id": "p0202", "pred": 0, "prob": 0.0}, {"id": "p0203", "pred": 0, "prob": 0.0}, {"id": "p0204", "pred": 0, "prob": 0.0}, {"id": "p0205", "pred": 0, "prob": 0.0}, {"id": "p0206", "pred": 0, "prob": 0.0}, {"id": "p0207", "pred": 0, "prob": 0.0}, {"id": "p0208", "pred": 0, "prob": 0.0}, {"id": "p0209", "pred": 0, "prob": 0.0}, {"id": "p0210", "pred": 0, "prob": 0.0001}, {"id": "p0211", "pred": 0, "prob": 0.0}, {"id": "p0212", "pred": 0, "prob": 0.0}, {"id": "p0213", "pred": 0, "prob": 0.0}, {"id": "p0214", "pred": 0, "prob": 0.0}, {"id": "p0215", "pred": 0, "prob": 0.052}, {"id": "p0216", "pred": 0, "prob": 0.0}, {"id": "p0217", "pred": 0, "prob": 0.0}, {"id": "p0218", "pred": 0, "prob": 0.0}, {"id": "p0219", "pred": 0, "prob": 0.0057}, {"id": "p0220", "pred": 0, "prob": 0.0002}, {"id": "p0221", "pred": 0, "prob": 0.0}, {"id": "p0222", "pred": 0, "prob": 0.0}, {"id": "p0223", "pred": 0, "prob": 0.0}, {"id": "p0224", "pred": 0, "prob": 0.0}, {"id": "p0225", "pred": 0, "prob": 0.0}, {"id": "p0226", "pred": 0, "prob": 0.0}, {"id": "p0227", "pred": 0, "prob": 0.0}, {"id": "p0228", "pred": 0, "prob": 0.0}, {"id": "p0229", "pred": 0, "prob": 0.0}, {"id": "p0230", "pred": 0, "prob": 0.0}, {"id": "p0231", "pred": 0, "prob": 0.0}, {"id": "p0232", "pred": 0, "prob": 0.0}, {"id": "p0233", "pred": 0, "prob": 0.0}, {"id": "p0234", "pred": 0, "prob": 0.0}, {"id": "p0235", "pred": 0, "prob": 0.0}, {"id": "p0236", "pred": 0, "prob": 0.0}, {"id": "p0237", "pred": 0, "prob": 0.0}, {"id": "p0238", "pred": 0, "prob": 0.0}, {"id": "p0239", "pred": 1, "prob": 0.9463}, {"id": "p0240", "pred": 0, "prob": 0.0776}, {"id": "p0241", "pred": 0, "prob": 0.0}, {"id": "p0242", "pred": 1, "prob": 0.6011}, {"id": "p0243", "pred": 0, "prob": 0.0}, {"id": "p0244", "pred": 0, "prob": 0.0004}, {"id": "p0245", "pred": 0, "prob": 0.0}, {"id": "p0246", "pred": 0, "prob": 0.3596}, {"id": "p0247", "pred": 0, "prob": 0.0}, {"id": "p0248", "pred": 0, "prob": 0.0}, {"id": "p0249", "pred": 0, "prob": 0.0}, {"id": "p0250", "pred": 0, "prob": 0.4058}, {"id": "p0251", "pred": 0, "prob": 0.0001}, {"id": "p0252", "pred": 0, "prob": 0.0}, {"id": "p0253", "pred": 0, "prob": 0.0}, {"id": "p0254", "pred": 0, "prob": 0.0}, {"id": "p0255", "pred": 0, "prob": 0.0}, {"id": "p0256", "pred": 0, "prob": 0.0}, {"id": "p0257", "pred": 0, "prob": 0.0}, {"id": "p0258", "pred": 0, "prob": 0.0761}, {"id": "p0259", "pred": 0, "prob": 0.0}, {"id": "p0260", "pred": 0, "prob": 0.0003}, {"id": "p0261", "pred": 0, "prob": 0.0}, {"id": "p0262", "pred": 0, "prob": 0.0}, {"id": "p0263", "pred": 0, "prob": 0.0}, {"id": "p0264", "pred": 0, "prob": 0.0}, {"id": "p0265", "pred": 0, "prob": 0.0}, {"id": "p0266", "pred": 0, "prob": 0.0}, {"id": "p0267", "pred": 0, "prob": 0.0}, {"id": "p0268", "pred": 0, "prob": 0.0001}, {"id": "p0269", "pred": 0, "prob": 0.0}, {"id": "p0270", "pred": 0, "prob": 0.0001}, {"id": "p0271", "pred": 0, "prob": 0.0}, {"id": "p0272", "pred": 0, "prob": 0.0}, {"id": "p0273", "pred": 0, "prob": 0.0}, {"id": "p0274", "pred": 0, "prob": 0.0}, {"id": "p0275", "pred": 0, "prob": 0.0}, {"id": "p0276", "pred": 0, "prob": 0.0}, {"id": "p0277", "pred": 0, "prob": 0.0}, {"id": "p0278", "pred": 0, "prob": 0.0}, {"id": "p0279", "pred": 0, "prob": 0.0}, {"id": "p0280", "pred": 0, "prob": 0.0}, {"id": "p0281", "pred": 0, "prob": 0.0}, {"id": "p0282", "pred": 0, "prob": 0.0}, {"id": "p0283", "pred": 0, "prob": 0.1098}, {"id": "p0284", "pred": 0, "prob": 0.0}, {"id": "p0285", "pred": 0, "prob": 0.0}, {"id": "p0286", "pred": 0, "prob": 0.3228}, {"id": "p0287", "pred": 0, "prob": 0.0}, {"id": "p0288", "pred": 0, "prob": 0.0887}, {"id": "p0289", "pred": 0, "prob": 0.1967}, {"id": "p0290", "pred": 0, "prob": 0.0643}, {"id": "p0291", "pred": 0, "prob": 0.0}, {"id": "p0292", "pred": 0, "prob": 0.0}, {"id": "p0293", "pred": 0, "prob": 0.0415}, {"id": "p0294", "pred": 0, "prob": 0.0}, {"id": "p0295", "pred": 0, "prob": 0.0}, {"id": "p0296", "pred": 0, "prob": 0.039}, {"id": "p0297", "pred": 0, "prob": 0.0533}, {"id": "p0298", "pred": 0, "prob": 0.0}, {"id": "p0299", "pred": 0, "prob": 0.0}, {"id": "p0300", "pred": 0, "prob": 0.0123}, {"id": "p0301", "pred": 0, "prob": 0.003}, {"id": "p0302", "pred": 0, "prob": 0.0}, {"id": "p0303", "pred": 0, "prob": 0.0}, {"id": "p0304", "pred": 0, "prob": 0.0679}, {"id": "p0305", "pred": 1, "prob": 0.9214}, {"id": "p0306", "pred": 1, "prob": 0.9448}, {"id": "p0307", "pred": 0, "prob": 0.0234}, {"id": "p0308", "pred": 0, "prob": 0.0}, {"id": "p0309", "pred": 0, "prob": 0.0}, {"id": "p0310", "pred": 0, "prob": 0.0}, {"id": "p0311", "pred": 0, "prob": 0.0002}, {"id": "p0312", "pred": 0, "prob": 0.0013}, {"id": "p0313", "pred": 0, "prob": 0.0}, {"id": "p0314", "pred": 0, "prob": 0.0}, {"id": "p0315", "pred": 0, "prob": 0.0477}, {"id": "p0316", "pred": 0, "prob": 0.0004}, {"id": "p0317", "pred": 0, "prob": 0.0}, {"id": "p0318", "pred": 0, "prob": 0.0}, {"id": "p0319", "pred": 0, "prob": 0.0268}, {"id": "p0320", "pred": 0, "prob": 0.0249}, {"id": "p0321", "pred": 0, "prob": 0.4907}, {"id": "p0322", "pred": 0, "prob": 0.0626}, {"id": "p0323", "pred": 0, "prob": 0.2834}, {"id": "p0324", "pred": 0, "prob": 0.0}, {"id": "p0325", "pred": 0, "prob": 0.0}, {"id": "p0326", "pred": 0, "prob": 0.0}, {"id": "p0327", "pred": 0, "prob": 0.0004}, {"id": "p0328", "pred": 0, "prob": 0.0}, {"id": "p0329", "pred": 0, "prob": 0.0}, {"id": "p0330", "pred": 0, "prob": 0.1115}, {"id": "p0331", "pred": 0, "prob": 0.0}, {"id": "p0332", "pred": 1, "prob": 0.5659}, {"id": "p0333", "pred": 0, "prob": 0.0}, {"id": "p0334", "pred": 0, "prob": 0.0}, {"id": "p0335", "pred": 0, "prob": 0.0}, {"id": "p0336", "pred": 0, "prob": 0.0}, {"id": "p0337", "pred": 0, "prob": 0.1375}, {"id": "p0338", "pred": 0, "prob": 0.0}, {"id": "p0339", "pred": 1, "prob": 0.9004}, {"id": "p0340", "pred": 0, "prob": 0.0001}, {"id": "p0341", "pred": 0, "prob": 0.0}, {"id": "p0342", "pred": 0, "prob": 0.0}, {"id": "p0343", "pred": 0, "prob": 0.0}, {"id": "p0344", "pred": 0, "prob": 0.0012}, {"id": "p0345", "pred": 0, "prob": 0.001}, {"id": "p0346", "pred": 0, "prob": 0.0}, {"id": "p0347", "pred": 0, "prob": 0.0004}, {"id": "p0348", "pred": 0, "prob": 0.4988}, {"id": "p0349", "pred": 1, "prob": 0.8145}, {"id": "p0350", "pred": 0, "prob": 0.0}, {"id": "p0351", "pred": 0, "prob": 0.0}, {"id": "p0352", "pred": 0, "prob": 0.0}, {"id": "p0353", "pred": 0, "prob": 0.0}, {"id": "p0354", "pred": 0, "prob": 0.0}, {"id": "p0355", "pred": 0, "prob": 0.0}, {"id": "p0356", "pred": 0, "prob": 0.0}, {"id": "p0357", "pred": 0, "prob": 0.0}, {"id": "p0358", "pred": 0, "prob": 0.0}, {"id": "p0359", "pred": 0, "prob": 0.0063}, {"id": "p0360", "pred": 0, "prob": 0.0}, {"id": "p0361", "pred": 0, "prob": 0.095}, {"id": "p0362", "pred": 0, "prob": 0.0}, {"id": "p0363", "pred": 0, "prob": 0.0}, {"id": "p0364", "pred": 0, "prob": 0.0454}, {"id": "p0365", "pred": 0, "prob": 0.0008}, {"id": "p0366", "pred": 0, "prob": 0.0}, {"id": "p0367", "pred": 0, "prob": 0.0001}, {"id": "p0368", "pred": 0, "prob": 0.0}, {"id": "p0369", "pred": 0, "prob": 0.4954}, {"id": "p0370", "pred": 0, "prob": 0.0}, {"id": "p0371", "pred": 1, "prob": 0.9106}, {"id": "p0372", "pred": 0, "prob": 0.0}, {"id": "p0373", "pred": 1, "prob": 0.9282}, {"id": "p0374", "pred": 0, "prob": 0.0}, {"id": "p0375", "pred": 0, "prob": 0.0025}, {"id": "p0376", "pred": 0, "prob": 0.0047}, {"id": "p0377", "pred": 0, "prob": 0.0}, {"id": "p0378", "pred": 0, "prob": 0.4797}, {"id": "p0379", "pred": 0, "prob": 0.4873}, {"id": "p0380", "pred": 1, "prob": 0.5146}, {"id": "p0381", "pred": 0, "prob": 0.0002}, {"id": "p0382", "pred": 0, "prob": 0.0}, {"id": "p0383", "pred": 0, "prob": 0.1835}, {"id": "p0384", "pred": 0, "prob": 0.0004}, {"id": "p0385", "pred": 0, "prob": 0.0}, {"id": "p0386", "pred": 0, "prob": 0.0}, {"id": "p0387", "pred": 0, "prob": 0.3904}, {"id": "p0388", "pred": 1, "prob": 0.6143}, {"id": "p0389", "pred": 0, "prob": 0.0}, {"id": "p0390", "pred": 0, "prob": 0.0003}, {"id": "p0391", "pred": 0, "prob": 0.1124}, {"id": "p0392", "pred": 0, "prob": 0.0}, {"id": "p0393", "pred": 0, "prob": 0.0003}, {"id": "p0394", "pred": 0, "prob": 0.3479}, {"id": "p0395", "pred": 0, "prob": 0.0027}, {"id": "p0396", "pred": 0, "prob": 0.0}, {"id": "p0397", "pred": 0, "prob": 0.0}, {"id": "p0398", "pred": 0, "prob": 0.1158}, {"id": "p0399", "pred": 1, "prob": 0.8179}, {"id": "p0400", "pred": 0, "prob": 0.0}, {"id": "p0401", "pred": 0, "prob": 0.0002}, {"id": "p0402", "pred": 0, "prob": 0.2324}, {"id": "p0403", "pred": 0, "prob": 0.3416}, {"id": "p0404", "pred": 0, "prob": 0.0}, {"id": "p0405", "pred": 0, "prob": 0.1002}, {"id": "p0406", "pred": 0, "prob": 0.0}, {"id": "p0407", "pred": 0, "prob": 0.0}, {"id": "p0408", "pred": 0, "prob": 0.0}, {"id": "p0409", "pred": 0, "prob": 0.003}, {"id": "p0410", "pred": 0, "prob": 0.0012}, {"id": "p0411", "pred": 0, "prob": 0.0}, {"id": "p0412", "pred": 0, "prob": 0.0006}, {"id": "p0413", "pred": 0, "prob": 0.0}, {"id": "p0414", "pred": 0, "prob": 0.0}, {"id": "p0415", "pred": 0, "prob": 0.0333}, {"id": "p0416", "pred": 0, "prob": 0.0}, {"id": "p0417", "pred": 0, "prob": 0.0}, {"id": "p0418", "pred": 1, "prob": 0.98}, {"id": "p0419", "pred": 0, "prob": 0.0194}, {"id": "p0420", "pred": 0, "prob": 0.0}, {"id": "p0421", "pred": 0, "prob": 0.0004}, {"id": "p0422", "pred": 0, "prob": 0.0}, {"id": "p0423", "pred": 0, "prob": 0.0}, {"id": "p0424", "pred": 1, "prob": 0.9658}, {"id": "p0425", "pred": 0, "prob": 0.0}, {"id": "p0426", "pred": 0, "prob": 0.3235}, {"id": "p0427", "pred": 0, "prob": 0.0039}, {"id": "p0428", "pred": 0, "prob": 0.0}, {"id": "p0429", "pred": 0, "prob": 0.0}, {"id": "p0430", "pred": 0, "prob": 0.0007}, {"id": "p0431", "pred": 0, "prob": 0.0}, {"id": "p0432", "pred": 0, "prob": 0.0008}, {"id": "p0433", "pred": 1, "prob": 0.7466}, {"id": "p0434", "pred": 0, "prob": 0.0}, {"id": "p0435", "pred": 0, "prob": 0.0}, {"id": "p0436", "pred": 1, "prob": 0.8003}, {"id": "p0437", "pred": 0, "prob": 0.0}, {"id": "p0438", "pred": 0, "prob": 0.0}, {"id": "p0439", "pred": 0, "prob": 0.019}, {"id": "p0440", "pred": 0, "prob": 0.0}, {"id": "p0441", "pred": 0, "prob": 0.0}, {"id": "p0442", "pred": 0, "prob": 0.0}, {"id": "p0443", "pred": 1, "prob": 0.7744}, {"id": "p0444", "pred": 0, "prob": 0.0}, {"id": "p0445", "pred": 1, "prob": 0.5684}, {"id": "p0446", "pred": 0, "prob": 0.0}, {"id": "p0447", "pred": 0, "prob": 0.0}, {"id": "p0448", "pred": 0, "prob": 0.0}, {"id": "p0449", "pred": 0, "prob": 0.0003}, {"id": "p0450", "pred": 0, "prob": 0.0}, {"id": "p0451", "pred": 0, "prob": 0.1469}, {"id": "p0452", "pred": 0, "prob": 0.0}, {"id": "p0453", "pred": 0, "prob": 0.0}, {"id": "p0454", "pred": 0, "prob": 0.0003}, {"id": "p0455", "pred": 0, "prob": 0.0}, {"id": "p0456", "pred": 0, "prob": 0.0}, {"id": "p0457", "pred": 0, "prob": 0.0445}, {"id": "p0458", "pred": 0, "prob": 0.0745}, {"id": "p0459", "pred": 0, "prob": 0.0034}, {"id": "p0460", "pred": 1, "prob": 0.7104}, {"id": "p0461", "pred": 0, "prob": 0.0}, {"id": "p0462", "pred": 0, "prob": 0.0}, {"id": "p0463", "pred": 1, "prob": 0.75}, {"id": "p0464", "pred": 1, "prob": 0.8296}, {"id": "p0465", "pred": 0, "prob": 0.0}, {"id": "p0466", "pred": 0, "prob": 0.0}, {"id": "p0467", "pred": 0, "prob": 0.0}, {"id": "p0468", "pred": 1, "prob": 0.9629}, {"id": "p0469", "pred": 0, "prob": 0.0}, {"id": "p0470", "pred": 1, "prob": 0.9746}, {"id": "p0471", "pred": 0, "prob": 0.0276}, {"id": "p0472", "pred": 0, "prob": 0.0}, {"id": "p0473", "pred": 0, "prob": 0.0}, {"id": "p0474", "pred": 0, "prob": 0.0}, {"id": "p0475", "pred": 0, "prob": 0.0003}, {"id": "p0476", "pred": 0, "prob": 0.0}, {"id": "p0477", "pred": 0, "prob": 0.3169}, {"id": "p0478", "pred": 0, "prob": 0.0}, {"id": "p0479", "pred": 0, "prob": 0.1459}, {"id": "p0480", "pred": 0, "prob": 0.0}, {"id": "p0481", "pred": 0, "prob": 0.0912}, {"id": "p0482", "pred": 0, "prob": 0.0}, {"id": "p0483", "pred": 0, "prob": 0.0579}, {"id": "p0484", "pred": 0, "prob": 0.0293}, {"id": "p0485", "pred": 0, "prob": 0.0}, {"id": "p0486", "pred": 0, "prob": 0.0}, {"id": "p0487", "pred": 0, "prob": 0.0}, {"id": "p0488", "pred": 1, "prob": 0.8555}, {"id": "p0489", "pred": 1, "prob": 0.9272}, {"id": "p0490", "pred": 0, "prob": 0.0041}, {"id": "p0491", "pred": 0, "prob": 0.0}, {"id": "p0492", "pred": 0, "prob": 0.0003}, {"id": "p0493", "pred": 1, "prob": 0.9932}, {"id": "p0494", "pred": 0, "prob": 0.0}, {"id": "p0495", "pred": 0, "prob": 0.0}, {"id": "p0496", "pred": 0, "prob": 0.014}, {"id": "p0497", "pred": 0, "prob": 0.0002}, {"id": "p0498", "pred": 0, "prob": 0.0}, {"id": "p0499", "pred": 0, "prob": 0.0}, {"id": "p0500", "pred": 0, "prob": 0.0}, {"id": "p0501", "pred": 0, "prob": 0.3516}, {"id": "p0502", "pred": 0, "prob": 0.0906}, {"id": "p0503", "pred": 0, "prob": 0.0131}, {"id": "p0504", "pred": 0, "prob": 0.291}, {"id": "p0505", "pred": 0, "prob": 0.3435}, {"id": "p0506", "pred": 0, "prob": 0.0}, {"id": "p0507", "pred": 1, "prob": 0.7847}, {"id": "p0508", "pred": 1, "prob": 0.5591}, {"id": "p0509", "pred": 0, "prob": 0.0}, {"id": "p0510", "pred": 0, "prob": 0.0}, {"id": "p0511", "pred": 1, "prob": 0.936}, {"id": "p0512", "pred": 1, "prob": 0.8115}, {"id": "p0513", "pred": 0, "prob": 0.0806}, {"id": "p0514", "pred": 0, "prob": 0.0}, {"id": "p0515", "pred": 0, "prob": 0.2432}, {"id": "p0516", "pred": 1, "prob": 0.9741}, {"id": "p0517", "pred": 0, "prob": 0.0}, {"id": "p0518", "pred": 0, "prob": 0.0}, {"id": "p0519", "pred": 0, "prob": 0.0}, {"id": "p0520", "pred": 0, "prob": 0.0}, {"id": "p0521", "pred": 0, "prob": 0.0}, {"id": "p0522", "pred": 0, "prob": 0.0}, {"id": "p0523", "pred": 1, "prob": 0.6323}, {"id": "p0524", "pred": 0, "prob": 0.3972}, {"id": "p0525", "pred": 0, "prob": 0.0}, {"id": "p0526", "pred": 1, "prob": 0.8105}, {"id": "p0527", "pred": 0, "prob": 0.0}, {"id": "p0528", "pred": 0, "prob": 0.0}, {"id": "p0529", "pred": 0, "prob": 0.0}, {"id": "p0530", "pred": 1, "prob": 0.7822}, {"id": "p0531", "pred": 1, "prob": 0.8066}, {"id": "p0532", "pred": 0, "prob": 0.0003}, {"id": "p0533", "pred": 0, "prob": 0.0}, {"id": "p0534", "pred": 0, "prob": 0.0}, {"id": "p0535", "pred": 0, "prob": 0.1714}, {"id": "p0536", "pred": 0, "prob": 0.005}, {"id": "p0537", "pred": 0, "prob": 0.0}, {"id": "p0538", "pred": 1, "prob": 0.812}, {"id": "p0539", "pred": 0, "prob": 0.0015}, {"id": "p0540", "pred": 0, "prob": 0.0}, {"id": "p0541", "pred": 0, "prob": 0.0}, {"id": "p0542", "pred": 0, "prob": 0.0}, {"id": "p0543", "pred": 0, "prob": 0.0001}, {"id": "p0544", "pred": 0, "prob": 0.0}, {"id": "p0545", "pred": 1, "prob": 0.6973}, {"id": "p0546", "pred": 1, "prob": 0.8149}, {"id": "p0547", "pred": 1, "prob": 0.7803}, {"id": "p0548", "pred": 0, "prob": 0.0}, {"id": "p0549", "pred": 0, "prob": 0.4548}, {"id": "p0550", "pred": 0, "prob": 0.0}, {"id": "p0551", "pred": 0, "prob": 0.0507}, {"id": "p0552", "pred": 0, "prob": 0.0}, {"id": "p0553", "pred": 0, "prob": 0.0}, {"id": "p0554", "pred": 0, "prob": 0.4468}, {"id": "p0555", "pred": 0, "prob": 0.0}, {"id": "p0556", "pred": 1, "prob": 0.8179}, {"id": "p0557", "pred": 0, "prob": 0.1824}, {"id": "p0558", "pred": 0, "prob": 0.2512}, {"id": "p0559", "pred": 0, "prob": 0.0}, {"id": "p0560", "pred": 0, "prob": 0.0}, {"id": "p0561", "pred": 0, "prob": 0.2102}, {"id": "p0562", "pred": 0, "prob": 0.3289}, {"id": "p0563", "pred": 1, "prob": 0.894}, {"id": "p0564", "pred": 0, "prob": 0.0175}, {"id": "p0565", "pred": 0, "prob": 0.0}, {"id": "p0566", "pred": 0, "prob": 0.271}, {"id": "p0567", "pred": 1, "prob": 0.9941}, {"id": "p0568", "pred": 0, "prob": 0.0}, {"id": "p0569", "pred": 0, "prob": 0.0}, {"id": "p0570", "pred": 0, "prob": 0.0001}, {"id": "p0571", "pred": 0, "prob": 0.0}, {"id": "p0572", "pred": 0, "prob": 0.0085}, {"id": "p0573", "pred": 0, "prob": 0.0}, {"id": "p0574", "pred": 0, "prob": 0.006}, {"id": "p0575", "pred": 0, "prob": 0.3269}, {"id": "p0576", "pred": 0, "prob": 0.0001}, {"id": "p0577", "pred": 0, "prob": 0.0}, {"id": "p0578", "pred": 0, "prob": 0.2109}, {"id": "p0579", "pred": 0, "prob": 0.0076}, {"id": "p0580", "pred": 1, "prob": 0.9736}, {"id": "p0581", "pred": 1, "prob": 0.6831}, {"id": "p0582", "pred": 0, "prob": 0.0}, {"id": "p0583", "pred": 0, "prob": 0.0}, {"id": "p0584", "pred": 0, "prob": 0.0}, {"id": "p0585", "pred": 0, "prob": 0.0}, {"id": "p0586", "pred": 0, "prob": 0.0}, {"id": "p0587", "pred": 0, "prob": 0.0}, {"id": "p0588", "pred": 1, "prob": 0.6016}, {"id": "p0589", "pred": 0, "prob": 0.0}, {"id": "p0590", "pred": 1, "prob": 0.7725}, {"id": "p0591", "pred": 1, "prob": 0.5977}, {"id": "p0592", "pred": 0, "prob": 0.0}, {"id": "p0593", "pred": 0, "prob": 0.0}, {"id": "p0594", "pred": 0, "prob": 0.0}, {"id": "p0595", "pred": 0, "prob": 0.0766}, {"id": "p0596", "pred": 0, "prob": 0.0001}, {"id": "p0597", "pred": 0, "prob": 0.0}, {"id": "p0598", "pred": 0, "prob": 0.0193}, {"id": "p0599", "pred": 0, "prob": 0.0}, {"id": "p0600", "pred": 0, "prob": 0.0}];
+const TOTAL = DATA.length;
+const CHIP_SRC = "chips/__ID__.jpg";
+const KEY = "yunlong_verify_v1";
+
+let state = JSON.parse(localStorage.getItem(KEY) || "null");
+if (!state || !state.answers) {
+  state = { answers: {}, notes: {}, elapsed: {}, started: Date.now() };
+}
+
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+function firstUnanswered() {
+  for (let i = 0; i < TOTAL; i++) {
+    if (!(DATA[i].id in state.answers)) return i;
+  }
+  return TOTAL - 1;
+}
+let idx = firstUnanswered();
+
+function fmt(ms) {
+  const s = Math.floor(ms / 1000);
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+
+function chipSrc(d) { return CHIP_SRC.replace("__ID__", d.id); }
+
+function render() {
+  const d = DATA[idx];
+  document.getElementById("cur").textContent = idx + 1;
+  document.getElementById("total").textContent = TOTAL;
+  document.getElementById("chip").src = chipSrc(d);
+  document.getElementById("note").value = state.notes[d.id] || "";
+
+  let n = 0;
+  for (const k in state.answers) n++;
+  document.getElementById("done_n").textContent = n;
+  document.getElementById("barfill").style.width = (n / TOTAL * 100) + "%";
+
+  const rv = document.getElementById("reveal");
+  if (state.answers[d.id] !== undefined) {
+    rv.classList.add("on");
+    rv.innerHTML = "本点模型预测：<b>" + (d.pred === 1 ? "建筑" : "非建筑") +
+                   "</b>　概率 " + d.prob.toFixed(4) +
+                   "　（你的判定：" + state.answers[d.id] + "）";
+  } else {
+    rv.classList.remove("on");
+  }
+
+  const prog = document.getElementById("progress");
+  if (prog.children.length !== TOTAL) {
+    prog.innerHTML = "";
+    for (let i = 0; i < TOTAL; i++) prog.appendChild(document.createElement("div"));
+  }
+  for (let i = 0; i < TOTAL; i++) {
+    const el = prog.children[i];
+    const a = state.answers[DATA[i].id];
+    el.className = a === undefined ? "" : (a === 1 ? "y" : a === 0 ? "n" : "u");
+    if (i === idx) el.className += " cur";
+  }
+
+  document.getElementById("done").classList.toggle("on", n >= TOTAL);
+}
+
+function record(k) {
+  const d = DATA[idx];
+  state.answers[d.id] = k;
+  state.notes[d.id] = document.getElementById("note").value;
+  state.elapsed[d.id] = Date.now() - state.started;
+  save();
+  if (idx < TOTAL - 1) idx++;
+  render();
+}
+
+document.querySelectorAll("button[data-k]").forEach(b => {
+  b.onclick = () => record(parseInt(b.dataset.k, 10));
+});
+
+document.getElementById("prev").onclick = () => { if (idx > 0) { idx--; render(); } };
+
+document.getElementById("toggle").onclick = () => {
+  const d = DATA[idx];
+  const rv = document.getElementById("reveal");
+  if (rv.classList.contains("on")) { rv.classList.remove("on"); }
+  else {
+    rv.classList.add("on");
+    rv.innerHTML = "本点模型预测：<b>" + (d.pred === 1 ? "建筑" : "非建筑") +
+                   "</b>　概率 " + d.prob.toFixed(4);
+  }
+};
+
+document.getElementById("note").oninput = () => {
+  state.notes[DATA[idx].id] = document.getElementById("note").value;
+  save();
+};
+document.getElementById("note").onkeydown = (e) => {
+  if (e.key === "Enter") { e.preventDefault(); document.getElementById("note").blur(); }
+  e.stopPropagation();
+};
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "1") record(1);
+  else if (e.key === "0") record(0);
+  else if (e.key === "2") record(2);
+  else if (e.key === "ArrowLeft") { if (idx > 0) { idx--; render(); } }
+  else if (e.key === "n") { e.preventDefault(); document.getElementById("note").focus(); }
+});
+
+document.getElementById("export").onclick = () => {
+  const rows = ["id,verified,note,elapsed_ms"];
+  for (const d of DATA) {
+    const a = state.answers[d.id];
+    if (a === undefined) continue;
+    const note = (state.notes[d.id] || "").replace(/,/g, "，").replace(/"/g, "");
+    rows.push([d.id, a, note, state.elapsed[d.id] || 0].join(","));
+  }
+  const blob = new Blob(["\ufeff" + rows.join("\n")], {type: "text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "answers.csv";
+  a.click();
+};
+
+setInterval(() => {
+  document.getElementById("elapsed").textContent = fmt(Date.now() - state.started);
+}, 1000);
+
+render();
+</script>
+</body>
+</html>

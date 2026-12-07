@@ -1,0 +1,46 @@
+{
+  "answers_file": "E:\\GIS理论方法作业\\EX4\\scripts\\AEF-U-NET\\outputs\\v12_aligned\\verify\\answers.csv",
+  "points_file": "E:\\GIS理论方法作业\\EX4\\scripts\\AEF-U-NET\\outputs\\v12_aligned\\verify\\points_600.csv",
+  "n_points": 600,
+  "n_answered": 600,
+  "n_unreadable": 1,
+  "unreadable_frac": 0.0017,
+  "confusion": {
+    "a_pred_built_actual_built": 47,
+    "b_pred_built_actual_not": 34,
+    "c_pred_not_actual_built": 73,
+    "d_pred_not_actual_not": 445
+  },
+  "metrics": {
+    "a": 47,
+    "b": 34,
+    "c": 73,
+    "d": 445,
+    "n_evaluated": 599,
+    "precision": {
+      "value": 0.5802,
+      "ci95": [
+        0.4715,
+        0.6817
+      ]
+    },
+    "recall": {
+      "value": 0.3917,
+      "ci95": [
+        0.309,
+        0.4811
+      ]
+    },
+    "f1": {
+      "value": 0.4677
+    },
+    "overall_accuracy": {
+      "value": 0.8214,
+      "ci95": [
+        0.7887,
+        0.85
+      ]
+    }
+  },
+  "note": "均匀随机抽样；口径 any（10 m 格内有任何屋顶即判建筑）。「无法判读」不计入分母，单独报告占比。"
+}

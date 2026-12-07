@@ -1,0 +1,14 @@
+{
+  "n_points": 600,
+  "seed": 20261207,
+  "scope": "any",
+  "zoom": 18,
+  "chip_ground_m": 320.0,
+  "district_pixels": 1135547,
+  "district_km2": 113.55,
+  "pred_built_count": 81,
+  "pred_built_frac_in_sample": 0.135,
+  "district_built_frac_model": 0.159,
+  "prob_tif": "E:\\GIS理论方法作业\\EX4\\scripts\\AEF-U-NET\\outputs\\v12_aligned\\map\\yunlong_ft_n5_test_prob.tif",
+  "note": "抽样框为云龙区边界内的有效像元，均匀随机。口径 any：10 m 格内有任何屋顶即判建筑。"
+}
